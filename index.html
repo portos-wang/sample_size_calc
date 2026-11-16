@@ -23,7 +23,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Sample Size Calculator for Clinical Research">
 <meta name="description" content="Calculate sample sizes and statistical power for clinical and epidemiological study designs, including randomised trials, observational studies, diagnostic accuracy studies, and precision-based estimation. A unified interface covers superiority, non-inferiority, equivalence, paired and cluster designs, two-stage phase II trials, and bioequivalence. Results include the formula, calculation steps, parameter definitions, and methodological references. Implemented methods include diagnostic accuracy planning described by Hajian-Tilaki (2014) &lt;doi:10.1016/j.jbi.2014.02.013&gt;, survival study planning by Schoenfeld (1983) &lt;doi:10.2307/2531021&gt;, and exact single-stage phase II designs by A'Hern (2001) &lt;doi:10.1002/sim.721&gt;.">
 <meta property="og:description" content="Calculate sample sizes and statistical power for clinical and epidemiological study designs, including randomised trials, observational studies, diagnostic accuracy studies, and precision-based estimation. A unified interface covers superiority, non-inferiority, equivalence, paired and cluster designs, two-stage phase II trials, and bioequivalence. Results include the formula, calculation steps, parameter definitions, and methodological references. Implemented methods include diagnostic accuracy planning described by Hajian-Tilaki (2014) &lt;doi:10.1016/j.jbi.2014.02.013&gt;, survival study planning by Schoenfeld (1983) &lt;doi:10.2307/2531021&gt;, and exact single-stage phase II designs by A'Hern (2001) &lt;doi:10.1002/sim.721&gt;.">
-<meta property="og:image" content="https://rpackages.portos.wang/sample_size_calc/logo.png">
+<meta property="og:image" content="https://softs.portos.wang/sample_size_calc/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -71,9 +71,9 @@
 </div>
 <p align="center">
 <img src="reference/figures/hero.svg" width="100%" alt="SampleSizeCalc: sample size and power for clinical research. One unified R call covers 46 study designs; a real console session shows calculate() returning 37 patients per group with the formula printed in plain text."></p>
-<div align="center">
+<div data-align="center">
 <p><a href="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml" class="external-link"><img src="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://cran.r-project.org/web/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></p>
-<p><a href="https://rpackages.portos.wang/sample_size_calc/"><strong>Documentation</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc.html"><strong>Get started</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html"><strong>中文指南</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-en.html"><strong>English guide</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/reference/"><strong>Reference</strong></a></p>
+<p><a href="https://softs.portos.wang/sample_size_calc/"><strong>Documentation</strong></a> | <a href="https://softs.portos.wang/sample_size_calc/articles/sampleSizeCalc.html"><strong>Get started</strong></a> | <a href="https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html"><strong>中文指南</strong></a> | <a href="https://softs.portos.wang/sample_size_calc/articles/clinical-guide-en.html"><strong>English guide</strong></a> | <a href="https://softs.portos.wang/sample_size_calc/reference/"><strong>Reference</strong></a></p>
 </div>
 <hr>
 <p>Planning a clinical study and need a defensible sample size? <strong>SampleSizeCalc</strong> covers <strong>46 legal design × task × outcome combinations</strong> — superiority, non-inferiority, and equivalence trials; cohort, case-control, and cross-sectional studies; diagnostic accuracy and AUC studies; plus cluster RCTs, Simon two-stage designs, bioequivalence, prediction models, and interrupted time series — all through one unified R call.</p>
@@ -158,7 +158,7 @@
 <span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt;</span></span></code></pre></div>
 <p>12 completers per sequence, 24 total — again with formula, steps, and references attached.</p>
-<p>Each result is a <code>sample_size_result</code> object: <code>formula</code>, <code>formula_latex</code>, <code>calculation_steps</code>, and <code>reference</code> fields extract cleanly for protocols and manuscripts; <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> adds all input parameters and recorded adjustments; <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> provides visual diagnostics; <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> reproduces the console report above. See the <a href="https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html">reporting guide</a> for worked examples.</p>
+<p>Each result is a <code>sample_size_result</code> object: <code>formula</code>, <code>formula_latex</code>, <code>calculation_steps</code>, and <code>reference</code> fields extract cleanly for protocols and manuscripts; <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> adds all input parameters and recorded adjustments; <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> provides visual diagnostics; <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> reproduces the console report above. See the <a href="https://softs.portos.wang/sample_size_calc/articles/result-reporting.html">reporting guide</a> for worked examples.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -218,7 +218,7 @@
 </tbody>
 </table>
 <p>Illegal combinations stop with an informative error listing the legal alternatives, so typos never silently compute the wrong study.</p>
-<p>The <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html">English guide</a> and <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">Chinese guide</a> expand 52 scenarios into population, endpoint, parameter, design, and recruitment decisions, including the antihypertensive RCT and bioequivalence crossover protocols shown above, plus <em>H. pylori</em> eradication, diagnostic sensitivity, prevalence survey, and biomarker AUC protocols. The <a href="https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat" class="external-link">regression tests</a> check sample sizes against published worked examples.</p>
+<p>The <a href="https://softs.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html">English guide</a> and <a href="https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">Chinese guide</a> expand 52 scenarios into population, endpoint, parameter, design, and recruitment decisions, including the antihypertensive RCT and bioequivalence crossover protocols shown above, plus <em>H. pylori</em> eradication, diagnostic sensitivity, prevalence survey, and biomarker AUC protocols. The <a href="https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat" class="external-link">regression tests</a> check sample sizes against published worked examples.</p>
 </div>
 <div class="section level2">
 <h2 id="backwards-compatibility">Backwards compatibility<a class="anchor" aria-label="anchor" href="#backwards-compatibility"></a>
@@ -259,8 +259,8 @@
 </h2>
 <p>MIT (see <a href="https://github.com/portos-wang/Sample_Size_Calc/blob/master/LICENSE" class="external-link">LICENSE</a>).</p>
 <hr>
-<div align="center">
-<p><sub><b>SampleSizeCalc</b> · Rigorous sample size planning for clinical research<br> 📄 <a href="https://rpackages.portos.wang/sample_size_calc/">Documentation</a> · 🐛 <a href="https://github.com/portos-wang/Sample_Size_Calc/issues" class="external-link">Report an issue</a> · 📖 <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">中文完全使用指南</a></sub></p>
+<div data-align="center">
+<p><sub><b>SampleSizeCalc</b> · Rigorous sample size planning for clinical research<br> 📄 <a href="https://softs.portos.wang/sample_size_calc/">Documentation</a> · 🐛 <a href="https://github.com/portos-wang/Sample_Size_Calc/issues" class="external-link">Report an issue</a> · 📖 <a href="https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">中文完全使用指南</a></sub></p>
 </div>
 </div>
 </div>

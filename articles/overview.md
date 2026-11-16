@@ -10,10 +10,10 @@ epidemiological research.
 > researchers?** - **📖
 > [中文完全使用指南：临床科研样本量计算从入门到精通 (Comprehensive Guide
 > in
-> Chinese)](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.md)**:
+> Chinese)](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.md)**:
 > 零基础入门，覆盖全部设计、参数白话解释、公式推导、生动临床案例、输出逐行精读与标书模板。 -
 > **📘 [English Comprehensive Guide (Zero-to-Hero
-> Tutorial)](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-en.md)**:
+> Tutorial)](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-en.md)**:
 > End-to-end walkthrough covering the registered design combinations,
 > intuitive statistical analogies, primary mathematical formulas, worked
 > clinical scenarios, and protocol boilerplates.
@@ -174,7 +174,7 @@ process, and literature references. Parameter roles (for example, `p0`
 is unexposed incidence in a cohort but control-group exposure in a
 case-control study) and methodological hints are included where
 available. See the [reporting
-guide](https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.md)
+guide](https://softs.portos.wang/sample_size_calc/articles/result-reporting.md)
 for field extraction and a rendered formula example.
 
 ## Introduction (legacy examples)
@@ -1027,7 +1027,7 @@ cat(result$reference)
 
 `calculation` is an alias for `calculation_steps`. Both the three-axis
 API and
-[`sample_size_calculator()`](https://rpackages.portos.wang/sample_size_calc/reference/sample_size_calculator.md)
+[`sample_size_calculator()`](https://softs.portos.wang/sample_size_calc/reference/sample_size_calculator.md)
 provide these report fields.
 
 ------------------------------------------------------------------------
@@ -1158,9 +1158,9 @@ correction).
 ## Getting Help
 
 - **Function documentation**:
-  [`?sample_size_calculator`](https://rpackages.portos.wang/sample_size_calc/reference/sample_size_calculator.md)
+  [`?sample_size_calculator`](https://softs.portos.wang/sample_size_calc/reference/sample_size_calculator.md)
 - **Formula and parameter reference**:
-  [`?calculate`](https://rpackages.portos.wang/sample_size_calc/reference/calculate.md)
+  [`?calculate`](https://softs.portos.wang/sample_size_calc/reference/calculate.md)
   and the installed `reference/DESIGN_MATRIX.md` file, located with
   `system.file("reference", "DESIGN_MATRIX.md", package = "SampleSizeCalc")`
 - **Literature verification**: the installed

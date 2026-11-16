@@ -10,15 +10,15 @@ plain text.](reference/figures/hero.svg)
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
 
-[**Documentation**](https://rpackages.portos.wang/sample_size_calc/) \|
+[**Documentation**](https://softs.portos.wang/sample_size_calc/) \|
 [**Get
-started**](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc.html)
+started**](https://softs.portos.wang/sample_size_calc/articles/sampleSizeCalc.html)
 \|
-[**中文指南**](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
+[**中文指南**](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
 \| [**English
-guide**](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-en.html)
+guide**](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-en.html)
 \|
-[**Reference**](https://rpackages.portos.wang/sample_size_calc/reference/)
+[**Reference**](https://softs.portos.wang/sample_size_calc/reference/)
 
 ------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ parameters and recorded adjustments;
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) provides visual
 diagnostics; [`print()`](https://rdrr.io/r/base/print.html) reproduces
 the console report above. See the [reporting
-guide](https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html)
+guide](https://softs.portos.wang/sample_size_calc/articles/result-reporting.html)
 for worked examples.
 
 ## Installation
@@ -180,9 +180,9 @@ Illegal combinations stop with an informative error listing the legal
 alternatives, so typos never silently compute the wrong study.
 
 The [English
-guide](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
+guide](https://softs.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
 and [Chinese
-guide](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
+guide](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
 expand 52 scenarios into population, endpoint, parameter, design, and
 recruitment decisions, including the antihypertensive RCT and
 bioequivalence crossover protocols shown above, plus *H. pylori*
@@ -249,4 +249,4 @@ MIT (see
 ------------------------------------------------------------------------
 
 _(**SampleSizeCalc** · Rigorous sample size planning for clinical research  
-📄 [Documentation](https://rpackages.portos.wang/sample_size_calc/) · 🐛 [Report an issue](https://github.com/portos-wang/Sample_Size_Calc/issues) · 📖 [中文完全使用指南](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html))
+📄 [Documentation](https://softs.portos.wang/sample_size_calc/) · 🐛 [Report an issue](https://github.com/portos-wang/Sample_Size_Calc/issues) · 📖 [中文完全使用指南](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html))
