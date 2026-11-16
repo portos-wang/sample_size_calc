@@ -58,38 +58,21 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="samplesizecalc">SampleSizeCalc<a class="anchor" aria-label="anchor" href="#samplesizecalc"></a>
-</h1></div>
-<blockquote>
-<p>Sample Size Calculator for Clinical Research</p>
-</blockquote>
-<p>A comprehensive R package for sample size determination across <strong>46 legal design-task-outcome combinations</strong>: experimental trials (superiority / non-inferiority / equivalence), observational studies (cohort, case-control, cross-sectional), diagnostic accuracy studies (estimation, testing, comparison, AUC), and complex designs (cluster RCT, Simon two-stage, bioequivalence, ordered outcomes, prediction models, interrupted time series).</p>
-<p>Every result displays the formula in plain text and LaTeX, a calculation process, and literature references in the default R console output. Parameter roles and methodological hints are included where available.</p>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
-<p>Once the package is available on CRAN, install the released version with:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"SampleSizeCalc"</span><span class="op">)</span></span></code></pre></div>
-<p>Until then, or to install the development version, use GitHub:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"portos-wang/Sample_Size_Calc"</span><span class="op">)</span></span>
-<span><span class="co"># or from a local source</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_local</span><span class="op">(</span><span class="st">"path/to/Sample_Size_Calc"</span><span class="op">)</span></span></code></pre></div>
+  <main id="main" class="col-md-9"><p align="center">
+<img src="reference/figures/hero.svg" width="100%" alt="SampleSizeCalc: sample size and power for clinical research. One unified R call covers 46 study designs; a real console session shows calculate() returning 37 patients per group with the formula printed in plain text."></p>
+<div data-align="center">
+<p><a href="https://CRAN.R-project.org/package=SampleSizeCalc" class="external-link"><img src="https://www.r-pkg.org/badges/version/SampleSizeCalc" alt="CRAN status"></a> <a href="https://cran.r-project.org/web/checks/check_results_SampleSizeCalc.html" class="external-link"><img src="https://cranchecks.info/badges/worst/SampleSizeCalc" alt="CRAN checks"></a> <a href="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml" class="external-link"><img src="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://cran.r-project.org/web/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></p>
+<p><a href="https://rpackages.portos.wang/sample_size_calc/"><strong>Documentation</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc.html"><strong>Get started</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html"><strong>中文指南</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-en.html"><strong>English guide</strong></a> | <a href="https://rpackages.portos.wang/sample_size_calc/reference/"><strong>Reference</strong></a></p>
 </div>
+<hr>
+<p>Planning a clinical study and need a defensible sample size? <strong>SampleSizeCalc</strong> covers <strong>46 legal design × task × outcome combinations</strong> — superiority, non-inferiority, and equivalence trials; cohort, case-control, and cross-sectional studies; diagnostic accuracy and AUC studies; plus cluster RCTs, Simon two-stage designs, bioequivalence, prediction models, and interrupted time series — all through one unified R call.</p>
+<p>Every result reports the formula in plain text and LaTeX, the step-by-step calculation, and the primary literature reference, so the number you take to a protocol or ethics submission comes with its own audit trail. Parameter roles and methodological hints appear where they matter.</p>
 <div class="section level2">
-<h2 id="quick-start-clinical-study-planning">Quick start: clinical study planning<a class="anchor" aria-label="anchor" href="#quick-start-clinical-study-planning"></a>
+<h2 id="what-a-result-looks-like">What a result looks like<a class="anchor" aria-label="anchor" href="#what-a-result-looks-like"></a>
 </h2>
-<p>These are teaching protocols with illustrative clinical inputs. In a real study, document compatible evidence for the expected effects, variability, prevalence, and margins; a citation for the formula does not establish those clinical assumptions. The <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html">English</a> and <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-zh.html">Chinese</a> guides expand 52 scenarios into population, endpoint, parameter, design, and recruitment decisions.</p>
-<p><strong>Scenario 1 — Antihypertensive RCT (continuous endpoint).</strong> A blinded, 1:1 parallel trial enrolls adults aged 40–75 with stable background therapy. The primary endpoint is baseline minus week-12 systolic BP, using the same averaged seated-reading protocol at both visits. Assume mean reductions of 10 mmHg with placebo and 12 mmHg with study treatment, with change-score SD 3 mmHg, two-sided alpha 0.05, and power 80%. The relevant SD is for the change score, not baseline BP. The decision is how many independent patients with complete endpoints are required.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rpackages.portos.wang/sample_size_calc/">SampleSizeCalc</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># design x task x outcome</span></span>
-<span><span class="va">trial_mean</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"rct"</span>, <span class="st">"test"</span>, <span class="st">"mean"</span>,</span>
-<span>  mean1 <span class="op">=</span> <span class="fl">10</span>, mean2 <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">3</span></span>
-<span><span class="op">)</span></span>
+<p>A blinded antihypertensive RCT: placebo reduces mean systolic BP by 10 mmHg, the study treatment by 12 mmHg, change-score SD 3 mmHg, two-sided alpha 0.05, power 80%.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">trial_mean</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"rct"</span>, <span class="st">"test"</span>, <span class="st">"mean"</span>, mean1 <span class="op">=</span> <span class="fl">10</span>, mean2 <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="va">trial_mean</span></span>
 <span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
@@ -120,47 +103,9 @@
 <span><span class="co">#&gt;  Also: Machin et al. (2018) Eq 5.4, p. 69 (same formula with the Student t correction term).</span></span>
 <span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt;</span></span></code></pre></div>
-<p>This requires 37 complete patients per arm. If 10% are expected to lack the primary endpoint, plan 42 recruits per arm (84 total); this additional allowance is not included in the displayed RCT result.</p>
-<p><strong>Scenario 2 — <em>H. pylori</em> eradication RCT (binary endpoint).</strong> Adults with confirmed infection are randomized to two 14-day regimens. Define eradication by a standardized post-treatment breath test in a fixed follow-up window, with prespecified rules for invalid tests, rescue treatment, and missing assessments. Assume cure rates of 85% and 70%, with independent groups, two-sided alpha 0.05, and power 80%. Evidence for these rates should match treatment history and local resistance patterns; symptomatic improvement is not the eradication endpoint.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">trial_prop</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"rct"</span>, <span class="st">"test"</span>, <span class="st">"proportion"</span>,</span>
-<span>  p1 <span class="op">=</span> <span class="fl">0.85</span>, p2 <span class="op">=</span> <span class="fl">0.70</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">trial_prop</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
-<span><span class="co">#&gt; • Design type: "Two independent proportions"</span></span>
-<span><span class="co">#&gt; • Sample size per group: 121</span></span>
-<span><span class="co">#&gt; • Total sample size: 242</span></span>
-<span><span class="co">#&gt; Formula (plain text):</span></span>
-<span><span class="co">#&gt; `n = (Z_a/2 * sqrt(2*p_bar*(1-p_bar)) + Z_b * sqrt(p1*(1-p1)+p2*(1-p2)))^2 /</span></span>
-<span><span class="co">#&gt; (p1-p2)^2`</span></span>
-<span><span class="co">#&gt; Formula (LaTeX):</span></span>
-<span><span class="co">#&gt; $$n = \frac{\left[Z_{\alpha/2}\sqrt{2\bar{p}(1-\bar{p})} + Z_{\beta}\sqrt{p_1(1-p_1) + p_2(1-p_2)}\right]^2}{(p_1 - p_2)^2}$$</span></span>
-<span><span class="co">#&gt; Calculation process:</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • Step 1: State hypotheses: H0: p1 = p2 vs H1: p1 != p2 (two-sided alpha =</span></span>
-<span><span class="co">#&gt; 0.05, power = 0.80).</span></span>
-<span><span class="co">#&gt; • Step 2: Compute pooled proportion: p_bar = (p1 + p2) / 2 = (0.85 + 0.70) / 2</span></span>
-<span><span class="co">#&gt; = 0.775.</span></span>
-<span><span class="co">#&gt; • Step 3: Determine critical values: Z_(alpha/2) = 1.96, Z_beta = 0.8416.</span></span>
-<span><span class="co">#&gt; • Step 4: Compute Fleiss formula numerator components:</span></span>
-<span><span class="co">#&gt; Z_(alpha/2)*sqrt(2*p_bar*(1-p_bar)) = 1.1575; Z_beta*sqrt(p1(1-p1)+p2(1-p2)) =</span></span>
-<span><span class="co">#&gt; 0.4889.</span></span>
-<span><span class="co">#&gt; • Step 5: Calculate unrounded sample size per group: n = (1.1575 + 0.4889)^2 /</span></span>
-<span><span class="co">#&gt; (0.85 - 0.70)^2 = 120.47.</span></span>
-<span><span class="co">#&gt; • Step 6: Round up to integer: n = 121 per group, total sample size N = 242.</span></span>
-<span><span class="co">#&gt; Reference:</span></span>
-<span><span class="co">#&gt; Primary (formula as implemented, without continuity correction): Fleiss, J. L., Tytun, A., &amp; Ury, H. K. (1980). A simple approximation for calculating sample sizes for comparing independent proportions. Biometrics, 36(2), 343-346.</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; With continuity correction: Casagrande, J. T., Pike, M. C., &amp; Smith, P. G. (1978). An improved approximate formula for calculating sample sizes for comparing two binomial distributions. Biometrics, 34(3), 483-494.</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; Book: Fleiss, J. L., Levin, B., &amp; Paik, M. C. (2003). Statistical methods for rates and proportions (3rd ed.). Wiley.</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span></code></pre></div>
-<p>The result is 121 patients per arm, 242 total. Endpoint completeness of 90% would require 135 recruits per arm, alongside the prespecified analysis and missing-data strategy.</p>
-<p><strong>Scenario 3 — Test versus reference formulation (bioequivalence).</strong> Eligible healthy adults are randomized to AB or BA in a two-period crossover study. Evaluate one prespecified log-transformed PK endpoint, such as AUC, with standardized sampling and a justified washout period. Assume within-subject CV 25%, expected geometric mean ratio 1.0, acceptance limits 0.80–1.25, one-sided alpha 0.05, and target power 80%. CV should come from compatible crossover data for the same PK endpoint; additional co-primary PK endpoints require their own planning.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>37 complete patients per arm are required. If 10% are expected to lack the primary endpoint, plan 42 recruits per arm (84 total); this operational allowance is reported but never silently mixed into the displayed result.</p>
+<p>The same call pattern covers every design. A bioequivalence crossover with within-subject CV 25%:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">be_trial</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"bioequivalence"</span>, <span class="st">"equivalence"</span>, <span class="st">"mean"</span>, cv <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span></span>
 <span><span class="va">be_trial</span></span>
 <span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
@@ -201,281 +146,25 @@
 <span><span class="co">#&gt;  Chow &amp; Liu (2009). Design and Analysis of Bioavailability and Bioequivalence Studies.</span></span>
 <span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt;</span></span></code></pre></div>
-<p>This needs 12 complete subjects per sequence, 24 total, each completing both periods. With 10% incomplete follow-up, a balanced recruitment plan is 28 subjects.</p>
-<p><strong>Scenario 4 — Diagnostic sensitivity in a colorectal referral clinic.</strong> Consecutively enroll symptomatic or high-risk patients referred for colonoscopy, collect the index-test specimen before reference assessment, and keep the positive threshold fixed. Assume sensitivity 85%, a 95% CI half-width of 0.05, and disease prevalence 20% in this referral setting. Prevalence converts confirmed-case requirements into screening capacity; it is not the test sensitivity and need not match community prevalence. Plan specificity separately if it is also a primary objective.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">diag_precision</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"diagAccuracy"</span>, <span class="st">"estimate"</span>, <span class="st">"proportion"</span>,</span>
-<span>  prob <span class="op">=</span> <span class="fl">0.85</span>, d <span class="op">=</span> <span class="fl">0.05</span>, prevalence <span class="op">=</span> <span class="fl">0.2</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">diag_precision</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
-<span><span class="co">#&gt; • Design type: "Diagnostic accuracy (single)"</span></span>
-<span><span class="co">#&gt; • Cases needed: 196</span></span>
-<span><span class="co">#&gt; • Total subjects to screen: 980</span></span>
-<span><span class="co">#&gt; Formula (plain text):</span></span>
-<span><span class="co">#&gt; `N_cases = (Z_1-a/2)^2 * P*(1-P)/d^2`</span></span>
-<span><span class="co">#&gt; Formula (LaTeX):</span></span>
-<span><span class="co">#&gt; $$n_{{{cases}}} = \frac{Z_{1-\alpha/2}^2 \cdot p(1-p)}{d^2}$$</span></span>
-<span><span class="co">#&gt; Calculation process:</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • Step 1: Specify diagnostic accuracy prob (Se or Sp) = 0.85, margin of error d</span></span>
-<span><span class="co">#&gt; = 0.05, prevalence = 0.20 (alpha = 0.05).</span></span>
-<span><span class="co">#&gt; • Step 2: Determine critical value: Z_(1-alpha/2) = 1.96 (confidence level =</span></span>
-<span><span class="co">#&gt; 95%).</span></span>
-<span><span class="co">#&gt; • Step 3: Calculate target cases required: n_cases = Z_sum^2 * prob * (1 -</span></span>
-<span><span class="co">#&gt; prob) / d^2 = (1.96)^2 * 0.85 * 0.15 / (0.05)^2 = 195.91.</span></span>
-<span><span class="co">#&gt; • Step 4: Adjust for disease prevalence: total subjects to screen = n_cases /</span></span>
-<span><span class="co">#&gt; prevalence = 195.91 / 0.20 = 979.57.</span></span>
-<span><span class="co">#&gt; • Step 5: Round up to integer: Target cases needed = 196, Total subjects to</span></span>
-<span><span class="co">#&gt; screen = 980.</span></span>
-<span><span class="co">#&gt; Reference:</span></span>
-<span><span class="co">#&gt; Primary: Hanley, J. A., &amp; McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology, 143(1), 29-36.</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; Review: Hajian-Tilaki, K. (2014). Sample size estimation in diagnostic test studies of biomedical informatics. Journal of Biomedical Informatics, 48, 193-204.</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span></code></pre></div>
-<p>The requirement is 196 confirmed cases, with an expectation-based screening total of 980. A 90% probability of enough cases instead requires 1061 complete participants under the binomial prevalence assumption. Incomplete reference examinations need additional operational allowance.</p>
-<p><strong>Scenario 5 — Diabetes prevalence in a defined older population.</strong> A district survey samples eligible residents aged 65 years or older from an explicit population frame. Apply the same disease-ascertainment protocol to each participant. For teaching, assume prevalence 30% and seek a 95% CI absolute half-width of 5 percentage points; this is precision estimation, so no between-group difference or target power is specified. Cluster sampling and nonresponse require separate adjustments.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">survey</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"singleProportion"</span>, p <span class="op">=</span> <span class="fl">0.30</span>, precision <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
-<span><span class="va">survey</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
-<span><span class="co">#&gt; • Design type: "Single proportion estimation (precision)"</span></span>
-<span><span class="co">#&gt; • Required sample size: 323</span></span>
-<span><span class="co">#&gt; Parameter roles</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • p = expected proportion (e.g. prevalence)</span></span>
-<span><span class="co">#&gt; • precision = margin of error d (half-width of the CI)</span></span>
-<span><span class="co">#&gt; • confidence level = 95%</span></span>
-<span><span class="co">#&gt; Formula (plain text):</span></span>
-<span><span class="co">#&gt; `n = Z^2 * p(1-p) / d^2`</span></span>
-<span><span class="co">#&gt; Formula (LaTeX):</span></span>
-<span><span class="co">#&gt; $$n = \frac{Z_{1-\alpha/2}^2 \cdot p(1-p)}{d^2}$$</span></span>
-<span><span class="co">#&gt; Calculation process:</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • Step 1: Specify anticipated proportion p = 0.30, margin of error d = 0.05</span></span>
-<span><span class="co">#&gt; (absolute precision), alpha = 0.05.</span></span>
-<span><span class="co">#&gt; • Step 2: Determine critical value: Z_(1-alpha/2) = 1.96 (confidence level =</span></span>
-<span><span class="co">#&gt; 95%).</span></span>
-<span><span class="co">#&gt; • Step 3: Compute variance component: p * (1 - p) = 0.30 * 0.70 = 0.21.</span></span>
-<span><span class="co">#&gt; • Step 4: Calculate unrounded sample size: n = Z_(1-alpha/2)^2 * p * (1 - p) /</span></span>
-<span><span class="co">#&gt; d^2 = (1.96)^2 * 0.21 / (0.05)^2 = 322.68.</span></span>
-<span><span class="co">#&gt; • Step 5: Round up to integer: Required sample size n = 323.</span></span>
-<span><span class="co">#&gt; Reference:</span></span>
-<span><span class="co">#&gt; Bhardwaj et al. (2024). Determination of sample size for various study designs in medical research: A practical primer. Journal of Family Medicine and Primary Care, 13(7), 2555-2561 (p. 2558).</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; Also: Lwanga, S. K., &amp; Lemeshow, S. (1991). Sample size determination in health studies: A practical manual. World Health Organization.</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span></code></pre></div>
-<p>Obtain 323 valid records; at a 90% response rate, invite about 359 people before any design-effect adjustment.</p>
-<p><strong>Scenario 6 — Precision of a continuous biomarker’s AUC.</strong> Select reference-confirmed cases and clinically comparable non-cases in equal numbers, using a frozen score and one observation per patient. Assume AUC 0.80 and a 95% CI half-width of 0.10 under a binormal variance model. The quota sample estimates discrimination; it does not directly estimate population prevalence. Because this design is unambiguous, <code>task</code> and <code>outcome</code> can be omitted:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">auc_precision</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"diagAUC"</span>, auc <span class="op">=</span> <span class="fl">0.80</span>, d <span class="op">=</span> <span class="fl">0.10</span>,</span>
-<span>  ratio <span class="op">=</span> <span class="fl">1</span>, var_method <span class="op">=</span> <span class="st">"binormal"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">auc_precision</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
-<span><span class="co">#&gt; • Design type: "Single-group AUC CI precision"</span></span>
-<span><span class="co">#&gt; • Cases needed: 46</span></span>
-<span><span class="co">#&gt; • Controls needed: 46</span></span>
-<span><span class="co">#&gt; • Total subjects: 92</span></span>
-<span><span class="co">#&gt; Parameter roles</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • auc = anticipated area under the ROC curve</span></span>
-<span><span class="co">#&gt; • precision = desired CI half-width L</span></span>
-<span><span class="co">#&gt; • ratio = controls per case (non-cases:cases; default 1)</span></span>
-<span><span class="co">#&gt; • prevalence = clinical disease proportion; alternative to fixed ratio</span></span>
-<span><span class="co">#&gt; • screening totals, when present, meet expected case and control quotas, not an</span></span>
-<span><span class="co">#&gt; assurance probability</span></span>
-<span><span class="co">#&gt; • var_method = binormal variance function</span></span>
-<span><span class="co">#&gt; Formula (plain text):</span></span>
-<span><span class="co">#&gt; `N_cases = (Z_1-a/2 / d)^2 * V(AUC); controls = ceiling(ceiling(N_cases)*R), R</span></span>
-<span><span class="co">#&gt; = controls/cases`</span></span>
-<span><span class="co">#&gt; Formula (LaTeX):</span></span>
-<span><span class="co">#&gt; $$n_{cases} = \left(\frac{Z_{1-\alpha/2}}{d}\right)^2 \cdot V(AUC), \quad R = n_{controls}/n_{cases}$$</span></span>
-<span><span class="co">#&gt; Calculation process:</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • Step 1: Anticipated AUC = 0.80, precision d = 0.10, controls:cases R = 1,</span></span>
-<span><span class="co">#&gt; alpha = 0.05.</span></span>
-<span><span class="co">#&gt; • Step 2: Use the binormal variance model: V(AUC) = 0.1195.</span></span>
-<span><span class="co">#&gt; • Step 3: Calculate cases: n_cases = (Z_(1-alpha/2)/d)^2 * V(AUC) =</span></span>
-<span><span class="co">#&gt; (1.96/0.10)^2 * 0.1195 = 45.89.</span></span>
-<span><span class="co">#&gt; • Step 4: Round cases up first: Target cases needed = 46; controls =</span></span>
-<span><span class="co">#&gt; ceiling(cases*R) = 46.</span></span>
-<span><span class="co">#&gt; • Step 5: Sum integer quotas: Total subjects = 46 + 46 = 92.</span></span>
-<span><span class="co">#&gt; Reference:</span></span>
-<span><span class="co">#&gt; Primary: Zhou, X.-H., Obuchowski, N. A., &amp; McClish, D. K. (2011). Statistical Methods in Diagnostic Medicine (2nd ed.). Wiley. Section 6.1.2, pp. 196-199 (Eq 6.4/6.5/6.6; CTC worked example).</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt;  Original variance: Hanley, J. A., &amp; McNeil, B. J. (1982). Radiology, 143(1), 29-36.</span></span>
-<span><span class="co">#&gt;  Binormal variance: Obuchowski, N. A. (1994). Computing sample size for receiver operating characteristic studies. Investigative Radiology, 29(2), 238-243.</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span></code></pre></div>
-<p>Plan 46 cases and the same number of non-cases, each contributing a complete score and reference result.</p>
-<p>Illegal combinations error with the list of legal ones. The <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html">English guide</a> and <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-zh.html">Chinese guide</a> cover design choices, parameters, formulas, and worked clinical examples. The <a href="https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat" class="external-link">regression tests</a> check sample sizes against published examples.</p>
+<p>12 completers per sequence, 24 total — again with formula, steps, and references attached.</p>
+<p>Each result is a <code>sample_size_result</code> object: <code>formula</code>, <code>formula_latex</code>, <code>calculation_steps</code>, and <code>reference</code> fields extract cleanly for protocols and manuscripts; <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> adds all input parameters and recorded adjustments; <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> provides visual diagnostics; <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> reproduces the console report above. See the <a href="https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html">reporting guide</a> for worked examples.</p>
 </div>
 <div class="section level2">
-<h2 id="legacy-api-silently-compatible">Legacy API (silently compatible)<a class="anchor" aria-label="anchor" href="#legacy-api-silently-compatible"></a>
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>All 17 pre-3.0 keywords keep working with identical results:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/sample_size_calculator.html">sample_size_calculator</a></span><span class="op">(</span><span class="st">"twoMeans"</span>, mean1 <span class="op">=</span> <span class="fl">10</span>, mean2 <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>  <span class="co"># 37/group</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
-<span><span class="co">#&gt; • Design type: "Two independent samples, mean comparison"</span></span>
-<span><span class="co">#&gt; • Sample size per group: 37</span></span>
-<span><span class="co">#&gt; • Total sample size: 74</span></span>
-<span><span class="co">#&gt; Formula (plain text):</span></span>
-<span><span class="co">#&gt; `n = 2 * ((Z_alpha/2 + Z_beta) * sd / (mean1 - mean2))^2`</span></span>
-<span><span class="co">#&gt; Formula (LaTeX):</span></span>
-<span><span class="co">#&gt; $$n = 2\left(\frac{Z_{\alpha/2} + Z_{\beta}}{\delta}\right)^2 = 2\left(\frac{(Z_{\alpha/2} + Z_{\beta}) \cdot \sigma}{\mu_1 - \mu_2}\right)^2$$</span></span>
-<span><span class="co">#&gt; Calculation process:</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • Step 1: State hypotheses: H0: mu1 = mu2 vs H1: mu1 != mu2 (two-sided alpha =</span></span>
-<span><span class="co">#&gt; 0.05, power = 0.80).</span></span>
-<span><span class="co">#&gt; • Step 2: Calculate mean difference delta = |mu1 - mu2| = |10 - 12| = 2; common</span></span>
-<span><span class="co">#&gt; SD sigma = 3.</span></span>
-<span><span class="co">#&gt; • Step 3: Determine critical values: Z_(alpha/2) = 1.96 (for two-sided alpha =</span></span>
-<span><span class="co">#&gt; 0.05), Z_beta = 0.8416 (for power = 0.80).</span></span>
-<span><span class="co">#&gt; • Step 4: Compute initial sample size via normal approximation: n0 = 2 *</span></span>
-<span><span class="co">#&gt; ((Z_(alpha/2) + Z_beta) * sigma / delta)^2 = 2 * ((1.96 + 0.8416) * 3 / 2)^2 =</span></span>
-<span><span class="co">#&gt; 35.32.</span></span>
-<span><span class="co">#&gt; • Step 5: Refine via exact two-sample Student's t-test power iteration</span></span>
-<span><span class="co">#&gt; (accounting for degrees of freedom df = 2n - 2).</span></span>
-<span><span class="co">#&gt; • Step 6: Round up to integer: n = 37 per group, total sample size N = 74.</span></span>
-<span><span class="co">#&gt; Reference:</span></span>
-<span><span class="co">#&gt; Chow, S. C., Shao, J., Wang, H., &amp; Lokhnygina, Y. (2017). Sample Size Calculations in Clinical Research (3rd ed.). CRC Press. Chapter 3 (Comparing Means), Section 3.2.1 two-sample parallel design, Eq 3.11 (p. 48; the Student t refinement is Table 3.2, p. 49).</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt;  Also: Machin et al. (2018) Eq 5.4, p. 69 (same formula with the Student t correction term).</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="fu"><a href="reference/sample_size_calculator.html">sample_size_calculator</a></span><span class="op">(</span><span class="st">"survival"</span>, hr <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span>                        <span class="co"># 247 events</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Results</span></span>
-<span><span class="co">#&gt; • Design type: "Survival (log-rank)"</span></span>
-<span><span class="co">#&gt; • Events needed: 247</span></span>
-<span><span class="co">#&gt; Formula (plain text):</span></span>
-<span><span class="co">#&gt; `E = (Z_a/2 + Z_b)^2 / (pE*(1-pE)*log(HR)^2)`</span></span>
-<span><span class="co">#&gt; Formula (LaTeX):</span></span>
-<span><span class="co">#&gt; $$E = \frac{(Z_{\alpha/2} + Z_{\beta})^2}{p_E(1-p_E)[\ln(HR)]^2}$$</span></span>
-<span><span class="co">#&gt; Calculation process:</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; • Step 1: State survival parameters: Hazard Ratio HR = 0.70, experimental arm</span></span>
-<span><span class="co">#&gt; allocation pE = 0.50 (alpha = 0.05, power = 0.80).</span></span>
-<span><span class="co">#&gt; • Step 2: Compute log hazard ratio: ln(HR) = ln(0.70) = -0.3567.</span></span>
-<span><span class="co">#&gt; • Step 3: Determine critical values: Z_(alpha/2) = 1.96, Z_beta = 0.8416.</span></span>
-<span><span class="co">#&gt; • Step 4: Apply Schoenfeld formula: E = (Z_(alpha/2) + Z_beta)^2 / [pE * (1 -</span></span>
-<span><span class="co">#&gt; pE) * (ln HR)^2] = (1.96 + 0.8416)^2 / [0.50 * 0.50 * (-0.3567)^2] = 246.79.</span></span>
-<span><span class="co">#&gt; • Step 5: Round up to integer: Target events needed E = 247.</span></span>
-<span><span class="co">#&gt; Reference:</span></span>
-<span><span class="co">#&gt; Primary: Schoenfeld, D. A. (1983). Sample-size formula for the proportional-hazards regression model. Biometrics, 39(2), 499-503.</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; Extensions:</span></span>
-<span><span class="co">#&gt; - Hsieh, F. Y., &amp; Lavori, P. W. (2000). Sample-size calculations for the Cox proportional hazards regression model with nonbinary covariates. Controlled Clinical Trials, 21(6), 552-560.</span></span>
-<span><span class="co">#&gt; - Rubinstein, L. V., Gail, M. H., &amp; Santner, T. J. (1981). Planning the duration of a comparative clinical trial with loss to follow-up and a period of continued observation. Journal of Chronic Diseases, 34(9-10), 469-479.</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span></code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> the package is currently <strong>in the CRAN submission queue</strong> (first submission, under editor review). The <code><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages()</a></code> command below will work as soon as it is released; until then use the GitHub installation.</p>
+</blockquote>
+<p>Install the released version from CRAN:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"SampleSizeCalc"</span><span class="op">)</span></span></code></pre></div>
+<p>To install the development version from GitHub:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"portos-wang/Sample_Size_Calc"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="result-object">Result object<a class="anchor" aria-label="anchor" href="#result-object"></a>
-</h2>
-<p><code><a href="reference/calculate.html">calculate()</a></code> returns a <code>sample_size_result</code> S3 object. Printing the object (or calling <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>) displays the design, sample size, and all four report components:</p>
-<table class="table">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr>
-<th>Report component</th>
-<th>Console label</th>
-<th>Result field</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>Plain-text formula</td>
-<td><code>Formula (plain text)</code></td>
-<td><code>formula</code></td>
-</tr>
-<tr>
-<td>LaTeX source</td>
-<td><code>Formula (LaTeX)</code></td>
-<td><code>formula_latex</code></td>
-</tr>
-<tr>
-<td>Calculation process</td>
-<td><code>Calculation process</code></td>
-<td>
-<code>calculation_steps</code> (also <code>calculation</code>)</td>
-</tr>
-<tr>
-<td>Literature sources</td>
-<td><code>Reference</code></td>
-<td><code>reference</code></td>
-</tr>
-</tbody>
-</table>
-<p>The same reporting components are available through <code><a href="reference/sample_size_calculator.html">sample_size_calculator()</a></code>. Assigning a result to a variable stores it; print that variable to display the report. <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> additionally shows all input parameters, classification axes, and recorded adjustments. <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> provides the supported visual diagnostics.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate.html">calculate</a></span><span class="op">(</span><span class="st">"rct"</span>, <span class="st">"test"</span>, <span class="st">"mean"</span>, mean1 <span class="op">=</span> <span class="fl">10</span>, mean2 <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ✔ Sample Size Calculation Summary</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; ── Study Design</span></span>
-<span><span class="co">#&gt; • Type: "Two independent samples, mean comparison"</span></span>
-<span><span class="co">#&gt; • Design: "rct"</span></span>
-<span><span class="co">#&gt; • Task: "test" | Outcome: "mean"</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; ── Parameters</span></span>
-<span><span class="co">#&gt; • mean1: 10</span></span>
-<span><span class="co">#&gt; • mean2: 12</span></span>
-<span><span class="co">#&gt; • sd: 3</span></span>
-<span><span class="co">#&gt; • alpha: 0.05</span></span>
-<span><span class="co">#&gt; • power: 0.8</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; ── Sample Size Results</span></span>
-<span><span class="co">#&gt; • Sample size per group: 37</span></span>
-<span><span class="co">#&gt; • Total sample size: 74</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; ── Formula</span></span>
-<span><span class="co">#&gt; Plain text:</span></span>
-<span><span class="co">#&gt; `n = 2 * ((Z_alpha/2 + Z_beta) * sd / (mean1 - mean2))^2`</span></span>
-<span><span class="co">#&gt; LaTeX:</span></span>
-<span><span class="co">#&gt; $$n = 2\left(\frac{Z_{\alpha/2} + Z_{\beta}}{\delta}\right)^2 = 2\left(\frac{(Z_{\alpha/2} + Z_{\beta}) \cdot \sigma}{\mu_1 - \mu_2}\right)^2$$</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; ── Calculation Process</span></span>
-<span><span class="co">#&gt; • Step 1: State hypotheses: H0: mu1 = mu2 vs H1: mu1 != mu2 (two-sided alpha =</span></span>
-<span><span class="co">#&gt; 0.05, power = 0.80).</span></span>
-<span><span class="co">#&gt; • Step 2: Calculate mean difference delta = |mu1 - mu2| = |10 - 12| = 2; common</span></span>
-<span><span class="co">#&gt; SD sigma = 3.</span></span>
-<span><span class="co">#&gt; • Step 3: Determine critical values: Z_(alpha/2) = 1.96 (for two-sided alpha =</span></span>
-<span><span class="co">#&gt; 0.05), Z_beta = 0.8416 (for power = 0.80).</span></span>
-<span><span class="co">#&gt; • Step 4: Compute initial sample size via normal approximation: n0 = 2 *</span></span>
-<span><span class="co">#&gt; ((Z_(alpha/2) + Z_beta) * sigma / delta)^2 = 2 * ((1.96 + 0.8416) * 3 / 2)^2 =</span></span>
-<span><span class="co">#&gt; 35.32.</span></span>
-<span><span class="co">#&gt; • Step 5: Refine via exact two-sample Student's t-test power iteration</span></span>
-<span><span class="co">#&gt; (accounting for degrees of freedom df = 2n - 2).</span></span>
-<span><span class="co">#&gt; • Step 6: Round up to integer: n = 37 per group, total sample size N = 74.</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt; ── Reference</span></span>
-<span><span class="co">#&gt; Chow, S. C., Shao, J., Wang, H., &amp; Lokhnygina, Y. (2017). Sample Size Calculations in Clinical Research (3rd ed.). CRC Press. Chapter 3 (Comparing Means), Section 3.2.1 two-sample parallel design, Eq 3.11 (p. 48; the Student t refinement is Table 3.2, p. 49).</span></span>
-<span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt;  Also: Machin et al. (2018) Eq 5.4, p. 69 (same formula with the Student t correction term).</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span></code></pre></div>
-<p>You can also extract the report components for a protocol or manuscript:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">res</span><span class="op">$</span><span class="va">formula</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">formula_latex</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">calculation_steps</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">reference</span><span class="op">)</span></span></code></pre></div>
-<p>The R console displays LaTeX as copyable source. In an R Markdown document, use <code>cat(res$formula_latex)</code> in a chunk with <code>results = "asis"</code> to typeset it. See the <a href="https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html">reporting guide</a> for an executed example and instructions in English and Chinese.</p>
-</div>
-<div class="section level2">
-<h2 id="study-designs-family-overview">Study designs (family overview)<a class="anchor" aria-label="anchor" href="#study-designs-family-overview"></a>
+<h2 id="design-coverage">Design coverage<a class="anchor" aria-label="anchor" href="#design-coverage"></a>
 </h2>
 <table class="table">
 <colgroup>
@@ -490,7 +179,7 @@
 <tr>
 <td>Trials</td>
 <td>
-<code>rct</code> (test/NI/superiority/equivalence x mean/proportion/survival), <code>paired</code> (mean/proportion), <code>rctSingleArm</code>, <code>crossover</code>, <code>bioequivalence</code>, <code>singleArmPhaseII</code> (Simon optimal/minimax, A’Hern)</td>
+<code>rct</code> (test/NI/superiority/equivalence × mean/proportion/survival), <code>paired</code> (mean/proportion), <code>rctSingleArm</code>, <code>crossover</code>, <code>bioequivalence</code>, <code>singleArmPhaseII</code> (Simon optimal/minimax, A’Hern)</td>
 </tr>
 <tr>
 <td>Observational</td>
@@ -517,17 +206,27 @@
 </tr>
 </tbody>
 </table>
+<p>Illegal combinations stop with an informative error listing the legal alternatives, so typos never silently compute the wrong study.</p>
+<p>The <a href="https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html">English guide</a> and <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">Chinese guide</a> expand 52 scenarios into population, endpoint, parameter, design, and recruitment decisions, including the antihypertensive RCT and bioequivalence crossover protocols shown above, plus <em>H. pylori</em> eradication, diagnostic sensitivity, prevalence survey, and biomarker AUC protocols. The <a href="https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat" class="external-link">regression tests</a> check sample sizes against published worked examples.</p>
+</div>
+<div class="section level2">
+<h2 id="backwards-compatibility">Backwards compatibility<a class="anchor" aria-label="anchor" href="#backwards-compatibility"></a>
+</h2>
+<p>All 17 pre-3.0 keywords of the legacy entry point keep working with identical results:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/sample_size_calculator.html">sample_size_calculator</a></span><span class="op">(</span><span class="st">"twoMeans"</span>, mean1 <span class="op">=</span> <span class="fl">10</span>, mean2 <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/sample_size_calculator.html">sample_size_calculator</a></span><span class="op">(</span><span class="st">"survival"</span>, hr <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="literature">Literature<a class="anchor" aria-label="anchor" href="#literature"></a>
 </h2>
 <p>Methods are anchored to primary sources, with worked examples from the reference literature used as automated numeric test benchmarks:</p>
 <ul>
-<li>Zhou, Obuchowski &amp; McClish (2011). <em>Statistical Methods in Diagnostic Medicine</em> (2nd ed.), Wiley - diagnostic module.</li>
-<li>Machin, Campbell, Tan &amp; Tan (2018). <em>Sample Sizes for Clinical, Laboratory and Epidemiology Studies</em> (4th ed.), Wiley - trial/complex designs.</li>
-<li>Hajian-Tilaki (2014). <em>J Biomed Informatics</em> 48:193-204 - diagnostic formulas.</li>
-<li>Akoglu (2022). <em>Turkish J Emergency Medicine</em> 22(4):177-185 - diagnostic comparisons and dual-endpoint strategy.</li>
-<li>Bhardwaj et al. (2024). <em>J Family Med Prim Care</em> 13(7):2555-2561 - prevalence studies and dropout adjustment.</li>
+<li>Zhou, Obuchowski &amp; McClish (2011). <em>Statistical Methods in Diagnostic Medicine</em> (2nd ed.), Wiley — diagnostic module.</li>
+<li>Machin, Campbell, Tan &amp; Tan (2018). <em>Sample Sizes for Clinical, Laboratory and Epidemiology Studies</em> (4th ed.), Wiley — trial/complex designs.</li>
+<li>Hajian-Tilaki (2014). <em>J Biomed Informatics</em> 48:193–204 — diagnostic formulas.</li>
+<li>Akoglu (2022). <em>Turkish J Emergency Medicine</em> 22(4):177–185 — diagnostic comparisons and dual-endpoint strategy.</li>
+<li>Bhardwaj et al. (2024). <em>J Family Med Prim Care</em> 13(7):2555–2561 — prevalence studies and dropout adjustment.</li>
 <li>Plus the original methods: Schoenfeld (1983), Fleiss et al. (1980), Casagrande et al. (1978), Schlesselman (1982), Dupont (1988), Connor (1987), Hanley &amp; McNeil (1982/1983), Buderer (1996), Simon (1989), A’Hern (2001), Whitehead (1993), Peduzzi et al. (1996), Schuirmann (1987).</li>
 </ul>
 </div>
@@ -535,21 +234,25 @@
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>If you use the package in research, please cite the original methodology papers for each design (listed in every result’s <code>reference</code> field) along with the package:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co">@software{SampleSizeCalc,</span></span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">  title = {SampleSizeCalc: Sample Size Calculator for Clinical Research},</span></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">  author = {Portos (Yishan) Wang and Bingxin Cai},</span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">  organization = {Gansu Provincial Maternity and Child-care Hospital (Gansu Provincial Central Hospital)},</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">  year = {2026},</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">  version = {3.1.2},</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">  url = {https://github.com/portos-wang/Sample_Size_Calc}</span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co">@software{SampleSizeCalc,</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">  title = {SampleSizeCalc: Sample Size Calculator for Clinical Research},</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">  author = {Portos (Yishan) Wang and Bingxin Cai},</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">  organization = {Gansu Provincial Maternity and Child-care Hospital (Gansu Provincial Central Hospital)},</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">  year = {2026},</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">  version = {3.1.1},</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">  url = {https://github.com/portos-wang/Sample_Size_Calc}</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
 <p>MIT (see <a href="https://github.com/portos-wang/Sample_Size_Calc/blob/master/LICENSE" class="external-link">LICENSE</a>).</p>
+<hr>
+<div data-align="center">
+<p><sub><b>SampleSizeCalc</b> · Rigorous sample size planning for clinical research<br> 📄 <a href="https://rpackages.portos.wang/sample_size_calc/">Documentation</a> · 🐛 <a href="https://github.com/portos-wang/Sample_Size_Calc/issues" class="external-link">Report an issue</a> · 📖 <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">中文完全使用指南</a></sub></p>
 </div>
 </div>
+
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">

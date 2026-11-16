@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="htitle hdesc">
+  <title id="htitle">SampleSizeCalc — sample size and power for clinical research</title>
+  <desc id="hdesc">SampleSizeCalc computes sample size for 46 clinical study designs through one unified R call. The hero shows the package name and tagline beside a real console session: calculate("rct", "test", "mean") returns 37 patients per group, 74 in total, with the formula printed in plain text.</desc>
+
+  <defs>
+    <clipPath id="heroclip">
+      <rect x="0" y="0" width="1200" height="340" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroclip)">
+    <!-- canvas -->
+    <rect width="1200" height="340" fill="#0F2C46"/>
+
+    <!-- motif: power curve rising with n (echoes the hex sticker) -->
+    <path d="M -10 336 C 300 305, 600 290, 1210 278" fill="none" stroke="#2E86DE" stroke-width="3" opacity="0.35"/>
+    <circle cx="250" cy="308" r="6" fill="#6FB7F0" opacity="0.45"/>
+    <circle cx="480" cy="295" r="6" fill="#6FB7F0" opacity="0.45"/>
+    <circle cx="1180" cy="278" r="6" fill="#6FB7F0" opacity="0.45"/>
+
+    <!-- title block -->
+    <g font-family="-apple-system, 'Segoe UI', sans-serif">
+      <text x="64" y="84" font-family="ui-monospace, Consolas, monospace" font-size="18" letter-spacing="2.5" fill="#6FB7F0">R PACKAGE FOR CLINICAL RESEARCH</text>
+      <text x="64" y="152" font-size="64" font-weight="700" fill="#FFFFFF">SampleSizeCalc</text>
+      <text x="64" y="196" font-size="24" fill="#D6E7F5">Sample size &amp; power for clinical research —</text>
+      <text x="64" y="230" font-size="24" fill="#D6E7F5">46 designs · one unified R call</text>
+    </g>
+
+    <!-- metadata chips -->
+    <g font-family="ui-monospace, Consolas, monospace" font-size="17" fill="#A9CBE9">
+      <rect x="64" y="252" width="252" height="34" rx="8" fill="none" stroke="#1F4E79" stroke-width="1.5"/>
+      <text x="190" y="274" text-anchor="middle">design × task × outcome</text>
+      <rect x="332" y="252" width="308" height="34" rx="8" fill="none" stroke="#1F4E79" stroke-width="1.5"/>
+      <text x="486" y="274" text-anchor="middle">formula · steps · references</text>
+    </g>
+
+    <!-- proof: real console specimen -->
+    <g transform="translate(680 42)">
+      <rect width="456" height="256" rx="14" fill="#0B2338" stroke="#1F4E79" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="5" fill="#1F4E79"/>
+      <circle cx="40" cy="24" r="5" fill="#1F4E79"/>
+      <circle cx="56" cy="24" r="5" fill="#1F4E79"/>
+      <g font-family="ui-monospace, Consolas, monospace" font-size="20">
+        <text x="24" y="62"><tspan fill="#6FB7F0">❯</tspan><tspan fill="#FFFFFF"> calculate("rct", "test", "mean",</tspan></text>
+        <text x="24" y="88" fill="#FFFFFF">      mean1 = 10, mean2 = 12, sd = 3)</text>
+        <text x="24" y="118" fill="#6FB7F0">✔ Sample Size Calculation Results</text>
+        <text x="24" y="146" fill="#C9DCEC">• Sample size per group: <tspan fill="#6FB7F0" font-weight="700">37</tspan></text>
+        <text x="24" y="172" fill="#C9DCEC">• Total sample size: <tspan fill="#6FB7F0" font-weight="700">74</tspan></text>
+        <text x="24" y="200" fill="#8FB4D2">Formula (plain text):</text>
+        <text x="24" y="228" fill="#FFFFFF">n = 2 * ((Z_α/2 + Z_β)·σ/δ)²</text>
+      </g>
+    </g>
+  </g>
+</svg>
