@@ -1,51 +1,53 @@
----
-output: github_document
----
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
-
-
 
 # SampleSizeCalc <img src="man/figures/logo.png" align="right" width="120" alt="SampleSizeCalc hexagonal package logo" />
 
 <p align="center">
-  <img src="man/figures/hero.svg" width="100%" alt="SampleSizeCalc: sample size and power for clinical research. One unified R call covers 46 study designs; a real console session shows calculate() returning 37 patients per group with the formula printed in plain text.">
+
+<img src="man/figures/hero.svg" width="100%" alt="SampleSizeCalc: sample size and power for clinical research. One unified R call covers 46 study designs; a real console session shows calculate() returning 37 patients per group with the formula printed in plain text.">
 </p>
 
-<div align="center">
+<div data-align="center">
 
 [![R-CMD-check](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml)
 [![pkgdown](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
+[![License:
+MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
 
-[**Documentation**](https://rpackages.portos.wang/sample_size_calc/)
-| [**Get started**](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc.html)
-| [**中文指南**](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
-| [**English guide**](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-en.html)
-| [**Reference**](https://rpackages.portos.wang/sample_size_calc/reference/)
+[**Documentation**](https://softs.portos.wang/sample_size_calc/) \|
+[**Get
+started**](https://softs.portos.wang/sample_size_calc/articles/sampleSizeCalc.html)
+\|
+[**中文指南**](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
+\| [**English
+guide**](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-en.html)
+\|
+[**Reference**](https://softs.portos.wang/sample_size_calc/reference/)
 
 </div>
 
----
+------------------------------------------------------------------------
 
 Planning a clinical study and need a defensible sample size?
-**SampleSizeCalc** covers **46 legal design × task × outcome combinations** —
-superiority, non-inferiority, and equivalence trials; cohort, case-control,
-and cross-sectional studies; diagnostic accuracy and AUC studies; plus
-cluster RCTs, Simon two-stage designs, bioequivalence, prediction models,
-and interrupted time series — all through one unified R call.
+**SampleSizeCalc** covers **46 legal design × task × outcome
+combinations** — superiority, non-inferiority, and equivalence trials;
+cohort, case-control, and cross-sectional studies; diagnostic accuracy
+and AUC studies; plus cluster RCTs, Simon two-stage designs,
+bioequivalence, prediction models, and interrupted time series — all
+through one unified R call.
 
-Every result reports the formula in plain text and LaTeX, the step-by-step
-calculation, and the primary literature reference, so the number you take
-to a protocol or ethics submission comes with its own audit trail.
-Parameter roles and methodological hints appear where they matter.
+Every result reports the formula in plain text and LaTeX, the
+step-by-step calculation, and the primary literature reference, so the
+number you take to a protocol or ethics submission comes with its own
+audit trail. Parameter roles and methodological hints appear where they
+matter.
 
 ## What a result looks like
 
-A blinded antihypertensive RCT: placebo reduces mean systolic BP by
-10 mmHg, the study treatment by 12 mmHg, change-score SD 3 mmHg,
-two-sided alpha 0.05, power 80%.
-
+A blinded antihypertensive RCT: placebo reduces mean systolic BP by 10
+mmHg, the study treatment by 12 mmHg, change-score SD 3 mmHg, two-sided
+alpha 0.05, power 80%.
 
 ``` r
 trial_mean <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
@@ -81,15 +83,13 @@ trial_mean
 #>
 ```
 
-37 complete patients per arm are required. If 10%
-are expected to lack the primary endpoint, plan
-42 recruits per arm
-(84 total); this operational
-allowance is reported but never silently mixed into the displayed result.
+37 complete patients per arm are required. If 10% are expected to lack
+the primary endpoint, plan 42 recruits per arm (84 total); this
+operational allowance is reported but never silently mixed into the
+displayed result.
 
-The same call pattern covers every design. A bioequivalence crossover with
-within-subject CV 25%:
-
+The same call pattern covers every design. A bioequivalence crossover
+with within-subject CV 25%:
 
 ``` r
 be_trial <- calculate("bioequivalence", "equivalence", "mean", cv = 0.25)
@@ -134,15 +134,16 @@ be_trial
 #>
 ```
 
-12 completers per sequence, 24
-total — again with formula, steps, and references attached.
+12 completers per sequence, 24 total — again with formula, steps, and
+references attached.
 
-Each result is a `sample_size_result` object: `formula`, `formula_latex`,
-`calculation_steps`, and `reference` fields extract cleanly for protocols
-and manuscripts; `summary()` adds all input parameters and recorded
-adjustments; `plot()` provides visual diagnostics; `print()` reproduces
-the console report above. See the
-[reporting guide](https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html)
+Each result is a `sample_size_result` object: `formula`,
+`formula_latex`, `calculation_steps`, and `reference` fields extract
+cleanly for protocols and manuscripts; `summary()` adds all input
+parameters and recorded adjustments; `plot()` provides visual
+diagnostics; `print()` reproduces the console report above. See the
+[reporting
+guide](https://softs.portos.wang/sample_size_calc/articles/result-reporting.html)
 for worked examples.
 
 ## Installation
@@ -154,13 +155,11 @@ for worked examples.
 
 Install the released version from CRAN:
 
-
 ``` r
 install.packages("SampleSizeCalc")
 ```
 
 To install the development version from GitHub:
-
 
 ``` r
 # install.packages("remotes")
@@ -170,8 +169,8 @@ remotes::install_github("portos-wang/Sample_Size_Calc")
 ## Design coverage
 
 | Family | Designs |
-|---|---|
-| Trials | `rct` (test/NI/superiority/equivalence × mean/proportion/survival), `paired` (mean/proportion), `rctSingleArm`, `crossover`, `bioequivalence`, `singleArmPhaseII` (Simon optimal/minimax, A'Hern) |
+|----|----|
+| Trials | `rct` (test/NI/superiority/equivalence × mean/proportion/survival), `paired` (mean/proportion), `rctSingleArm`, `crossover`, `bioequivalence`, `singleArmPhaseII` (Simon optimal/minimax, A’Hern) |
 | Observational | `cohort` (proportion/rate), `caseControl`, `caseControlMatched`, `crosstab` |
 | Diagnostic | `diagAccuracy` (estimate/test/dual-endpoint), `diagAccuracyCompare` (test/NI/equivalence), `diagAUC`, `diagAUCCompare` (test/NI/equivalence), `diagLR` |
 | Estimation | `singleProportion`, `singleMean`, `singleCorrelation` |
@@ -180,21 +179,22 @@ remotes::install_github("portos-wang/Sample_Size_Calc")
 Illegal combinations stop with an informative error listing the legal
 alternatives, so typos never silently compute the wrong study.
 
-The [English guide](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
-and [Chinese guide](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
+The [English
+guide](https://softs.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
+and [Chinese
+guide](https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
 expand 52 scenarios into population, endpoint, parameter, design, and
 recruitment decisions, including the antihypertensive RCT and
 bioequivalence crossover protocols shown above, plus *H. pylori*
 eradication, diagnostic sensitivity, prevalence survey, and biomarker
-AUC protocols. The
-[regression tests](https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat)
+AUC protocols. The [regression
+tests](https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat)
 check sample sizes against published worked examples.
 
 ## Backwards compatibility
 
 All 17 pre-3.0 keywords of the legacy entry point keep working with
 identical results:
-
 
 ``` r
 sample_size_calculator("twoMeans", mean1 = 10, mean2 = 12, sd = 3)
@@ -215,21 +215,21 @@ reference literature used as automated numeric test benchmarks:
   formulas.
 - Akoglu (2022). *Turkish J Emergency Medicine* 22(4):177–185 —
   diagnostic comparisons and dual-endpoint strategy.
-- Bhardwaj et al. (2024). *J Family Med Prim Care* 13(7):2555–2561 —
+- Bhardwaj et al. (2024). *J Family Med Prim Care* 13(7):2555–2561 —
   prevalence studies and dropout adjustment.
-- Plus the original methods: Schoenfeld (1983), Fleiss et al. (1980),
-  Casagrande et al. (1978), Schlesselman (1982), Dupont (1988), Connor
+- Plus the original methods: Schoenfeld (1983), Fleiss et al. (1980),
+  Casagrande et al. (1978), Schlesselman (1982), Dupont (1988), Connor
   (1987), Hanley & McNeil (1982/1983), Buderer (1996), Simon (1989),
-  A'Hern (2001), Whitehead (1993), Peduzzi et al. (1996), Schuirmann
+  A’Hern (2001), Whitehead (1993), Peduzzi et al. (1996), Schuirmann
   (1987).
 
 ## Citation
 
 If you use the package in research, please cite the original methodology
-papers for each design (listed in every result's `reference` field) along
-with the package:
+papers for each design (listed in every result’s `reference` field)
+along with the package:
 
-```bibtex
+``` bibtex
 @software{SampleSizeCalc,
   title = {SampleSizeCalc: Sample Size Calculator for Clinical Research},
   author = {Portos (Yishan) Wang and Bingxin Cai},
@@ -245,11 +245,16 @@ with the package:
 MIT (see
 [LICENSE](https://github.com/portos-wang/Sample_Size_Calc/blob/master/LICENSE)).
 
----
+------------------------------------------------------------------------
 
-<div align="center">
+<div data-align="center">
 
-<sub><b>SampleSizeCalc</b> · Rigorous sample size planning for clinical research<br>
-📄 <a href="https://rpackages.portos.wang/sample_size_calc/">Documentation</a> · 🐛 <a href="https://github.com/portos-wang/Sample_Size_Calc/issues">Report an issue</a> · 📖 <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">中文完全使用指南</a></sub>
+<sub><b>SampleSizeCalc</b> · Rigorous sample size planning for clinical
+research<br> 📄
+<a href="https://softs.portos.wang/sample_size_calc/">Documentation</a>
+· 🐛
+<a href="https://github.com/portos-wang/Sample_Size_Calc/issues">Report
+an issue</a> · 📖
+<a href="https://softs.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">中文完全使用指南</a></sub>
 
 </div>
