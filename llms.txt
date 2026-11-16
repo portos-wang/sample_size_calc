@@ -1,12 +1,10 @@
+# SampleSizeCalc
+
 ![SampleSizeCalc: sample size and power for clinical research. One
 unified R call covers 46 study designs; a real console session shows
 calculate() returning 37 patients per group with the formula printed in
 plain text.](reference/figures/hero.svg)
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/SampleSizeCalc)](https://CRAN.R-project.org/package=SampleSizeCalc)
-[![CRAN
-checks](https://cranchecks.info/badges/worst/SampleSizeCalc)](https://cran.r-project.org/web/checks/check_results_SampleSizeCalc.html)
 [![R-CMD-check](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml)
 [![pkgdown](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml)
 [![License:
