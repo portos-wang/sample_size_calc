@@ -17,14 +17,14 @@ knitr::knit_hooks$set(document = function(x) {
 suppressPackageStartupMessages(library(SampleSizeCalc))
 ```
 
+# SampleSizeCalc <img src="man/figures/logo.png" align="right" width="120" alt="SampleSizeCalc hexagonal package logo" />
+
 ```{r hero-embed, echo = FALSE, results = "asis", out.width = "100%"}
 cat('<p align="center">\n  <img src="man/figures/hero.svg" width="100%" alt="SampleSizeCalc: sample size and power for clinical research. One unified R call covers 46 study designs; a real console session shows calculate() returning 37 patients per group with the formula printed in plain text.">\n</p>\n')
 ```
 
 <div align="center">
 
-[![CRAN status](https://www.r-pkg.org/badges/version/SampleSizeCalc)](https://CRAN.R-project.org/package=SampleSizeCalc)
-[![CRAN checks](https://cranchecks.info/badges/worst/SampleSizeCalc)](https://cran.r-project.org/web/checks/check_results_SampleSizeCalc.html)
 [![R-CMD-check](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml)
 [![pkgdown](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
