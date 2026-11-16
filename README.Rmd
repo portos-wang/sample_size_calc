@@ -14,236 +14,131 @@ knitr::opts_chunk$set(
 knitr::knit_hooks$set(document = function(x) {
   gsub("(?m)^#> +$", "#>", x, perl = TRUE)
 })
+suppressPackageStartupMessages(library(SampleSizeCalc))
 ```
 
-# SampleSizeCalc
+```{r hero-embed, echo = FALSE, results = "asis", out.width = "100%"}
+cat('<p align="center">\n  <img src="man/figures/hero.svg" width="100%" alt="SampleSizeCalc: sample size and power for clinical research. One unified R call covers 46 study designs; a real console session shows calculate() returning 37 patients per group with the formula printed in plain text.">\n</p>\n')
+```
 
-> Sample Size Calculator for Clinical Research
+<div align="center">
 
-A comprehensive R package for sample size determination across **46 legal
-design-task-outcome combinations**: experimental trials (superiority / non-inferiority /
-equivalence), observational studies (cohort, case-control, cross-sectional),
-diagnostic accuracy studies (estimation, testing, comparison, AUC), and
-complex designs (cluster RCT, Simon two-stage, bioequivalence, ordered
-outcomes, prediction models, interrupted time series).
+[![CRAN status](https://www.r-pkg.org/badges/version/SampleSizeCalc)](https://CRAN.R-project.org/package=SampleSizeCalc)
+[![CRAN checks](https://cranchecks.info/badges/worst/SampleSizeCalc)](https://cran.r-project.org/web/checks/check_results_SampleSizeCalc.html)
+[![R-CMD-check](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml)
+[![pkgdown](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
 
-Every result displays the formula in plain text and LaTeX, a calculation
-process, and literature references in the default R console output.
-Parameter roles and methodological hints are included where available.
+[**Documentation**](https://rpackages.portos.wang/sample_size_calc/)
+| [**Get started**](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc.html)
+| [**中文指南**](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
+| [**English guide**](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-en.html)
+| [**Reference**](https://rpackages.portos.wang/sample_size_calc/reference/)
+
+</div>
+
+---
+
+Planning a clinical study and need a defensible sample size?
+**SampleSizeCalc** covers **46 legal design × task × outcome combinations** —
+superiority, non-inferiority, and equivalence trials; cohort, case-control,
+and cross-sectional studies; diagnostic accuracy and AUC studies; plus
+cluster RCTs, Simon two-stage designs, bioequivalence, prediction models,
+and interrupted time series — all through one unified R call.
+
+Every result reports the formula in plain text and LaTeX, the step-by-step
+calculation, and the primary literature reference, so the number you take
+to a protocol or ethics submission comes with its own audit trail.
+Parameter roles and methodological hints appear where they matter.
+
+## What a result looks like
+
+A blinded antihypertensive RCT: placebo reduces mean systolic BP by
+10 mmHg, the study treatment by 12 mmHg, change-score SD 3 mmHg,
+two-sided alpha 0.05, power 80%.
+
+```{r proof-rct}
+trial_mean <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
+trial_mean
+```
+
+`r trial_mean$n_per_group` complete patients per arm are required. If 10%
+are expected to lack the primary endpoint, plan
+`r ceiling(trial_mean$n_per_group / 0.9)` recruits per arm
+(`r 2 * ceiling(trial_mean$n_per_group / 0.9)` total); this operational
+allowance is reported but never silently mixed into the displayed result.
+
+The same call pattern covers every design. A bioequivalence crossover with
+within-subject CV 25%:
+
+```{r proof-be}
+be_trial <- calculate("bioequivalence", "equivalence", "mean", cv = 0.25)
+be_trial
+```
+
+`r be_trial$n_required` completers per sequence, `r be_trial$total_n`
+total — again with formula, steps, and references attached.
+
+Each result is a `sample_size_result` object: `formula`, `formula_latex`,
+`calculation_steps`, and `reference` fields extract cleanly for protocols
+and manuscripts; `summary()` adds all input parameters and recorded
+adjustments; `plot()` provides visual diagnostics; `print()` reproduces
+the console report above. See the
+[reporting guide](https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html)
+for worked examples.
 
 ## Installation
 
-Once the package is available on CRAN, install the released version with:
+> **Note:** the package is currently **in the CRAN submission queue**
+> (first submission, under editor review). The `install.packages()`
+> command below will work as soon as it is released; until then use the
+> GitHub installation.
+
+Install the released version from CRAN:
 
 ```{r installation-cran, eval = FALSE}
 install.packages("SampleSizeCalc")
 ```
 
-Until then, or to install the development version, use GitHub:
+To install the development version from GitHub:
 
 ```{r installation, eval = FALSE}
+# install.packages("remotes")
 remotes::install_github("portos-wang/Sample_Size_Calc")
-# or from a local source
-remotes::install_local("path/to/Sample_Size_Calc")
 ```
 
-## Quick start: clinical study planning
-
-These are teaching protocols with illustrative clinical inputs. In a real
-study, document compatible evidence for the expected effects, variability,
-prevalence, and margins; a citation for the formula does not establish
-those clinical assumptions. The
-[English](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
-and [Chinese](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-zh.html)
-guides expand 52 scenarios into population, endpoint, parameter, design,
-and recruitment decisions.
-
-**Scenario 1 — Antihypertensive RCT (continuous endpoint).** A blinded,
-1:1 parallel trial enrolls adults aged 40–75 with stable background
-therapy. The primary endpoint is baseline minus week-12 systolic BP,
-using the same averaged seated-reading protocol at both visits. Assume
-mean reductions of 10 mmHg with placebo and 12 mmHg with study treatment,
-with change-score SD 3 mmHg, two-sided alpha 0.05, and power 80%.
-The relevant SD is for the change score, not baseline BP. The decision
-is how many independent patients with complete endpoints are required.
-
-```{r scenario-1}
-library(SampleSizeCalc)
-
-# design x task x outcome
-trial_mean <- calculate("rct", "test", "mean",
-  mean1 = 10, mean2 = 12, sd = 3
-)
-trial_mean
-```
-
-This requires `r trial_mean$n_per_group` complete patients per arm. If
-10% are expected to lack the primary endpoint, plan
-`r ceiling(trial_mean$n_per_group / 0.9)` recruits per arm
-(`r 2 * ceiling(trial_mean$n_per_group / 0.9)` total); this additional
-allowance is not included in the displayed RCT result.
-
-**Scenario 2 — *H. pylori* eradication RCT (binary endpoint).** Adults
-with confirmed infection are randomized to two 14-day regimens. Define
-eradication by a standardized post-treatment breath test in a fixed
-follow-up window, with prespecified rules for invalid tests, rescue
-treatment, and missing assessments. Assume cure rates of 85% and 70%,
-with independent groups, two-sided alpha 0.05, and power 80%. Evidence
-for these rates should match treatment history and local resistance
-patterns; symptomatic improvement is not the eradication endpoint.
-
-```{r scenario-2}
-trial_prop <- calculate("rct", "test", "proportion",
-  p1 = 0.85, p2 = 0.70
-)
-trial_prop
-```
-
-The result is `r trial_prop$n_per_group` patients per arm,
-`r trial_prop$total_n` total. Endpoint completeness of 90% would require
-`r ceiling(trial_prop$n_per_group / 0.9)` recruits per arm, alongside the
-prespecified analysis and missing-data strategy.
-
-**Scenario 3 — Test versus reference formulation (bioequivalence).**
-Eligible healthy adults are randomized to AB or BA in a two-period
-crossover study. Evaluate one prespecified log-transformed PK endpoint,
-such as AUC, with standardized sampling and a justified washout period.
-Assume within-subject CV 25%, expected geometric mean ratio 1.0,
-acceptance limits 0.80–1.25, one-sided alpha 0.05, and target power 80%.
-CV should come from compatible crossover data for the same PK endpoint;
-additional co-primary PK endpoints require their own planning.
-
-```{r scenario-3}
-be_trial <- calculate("bioequivalence", "equivalence", "mean", cv = 0.25)
-be_trial
-```
-
-This needs `r be_trial$n_required` complete subjects per sequence,
-`r be_trial$total_n` total, each completing both periods. With 10%
-incomplete follow-up, a balanced recruitment plan is
-`r 2 * ceiling(be_trial$n_required / 0.9)` subjects.
-
-**Scenario 4 — Diagnostic sensitivity in a colorectal referral clinic.**
-Consecutively enroll symptomatic or high-risk patients referred for
-colonoscopy, collect the index-test specimen before reference assessment,
-and keep the positive threshold fixed. Assume sensitivity 85%, a 95%
-CI half-width of 0.05, and disease prevalence 20% in this referral setting.
-Prevalence converts confirmed-case requirements into screening capacity;
-it is not the test sensitivity and need not match community prevalence.
-Plan specificity separately if it is also a primary objective.
-
-```{r scenario-4}
-diag_precision <- calculate("diagAccuracy", "estimate", "proportion",
-  prob = 0.85, d = 0.05, prevalence = 0.2
-)
-diag_precision
-```
-
-The requirement is `r diag_precision$target_state_cases_needed` confirmed
-cases, with an expectation-based screening total of
-`r diag_precision$total_subjects_to_screen`. A 90% probability of enough
-cases instead requires `r screen_required(diag_precision$target_state_cases_needed, 0.2, beta = 0.1)`
-complete participants under the binomial prevalence assumption. Incomplete
-reference examinations need additional operational allowance.
-
-**Scenario 5 — Diabetes prevalence in a defined older population.**
-A district survey samples eligible residents aged 65 years or older from
-an explicit population frame. Apply the same disease-ascertainment
-protocol to each participant. For teaching, assume prevalence 30% and
-seek a 95% CI absolute half-width of 5 percentage points; this is precision
-estimation, so no between-group difference or target power is specified.
-Cluster sampling and nonresponse require separate adjustments.
-
-```{r scenario-5}
-survey <- calculate("singleProportion", p = 0.30, precision = 0.05)
-survey
-```
-
-Obtain `r survey$n_required` valid records; at a 90% response rate, invite
-about `r ceiling(survey$n_required / 0.9)` people before any design-effect
-adjustment.
-
-**Scenario 6 — Precision of a continuous biomarker's AUC.** Select
-reference-confirmed cases and clinically comparable non-cases in equal
-numbers, using a frozen score and one observation per patient. Assume
-AUC 0.80 and a 95% CI half-width of 0.10 under a binormal variance model.
-The quota sample estimates discrimination; it does not directly estimate
-population prevalence. Because this design is unambiguous, `task` and
-`outcome` can be omitted:
-
-```{r scenario-6}
-auc_precision <- calculate("diagAUC", auc = 0.80, d = 0.10,
-  ratio = 1, var_method = "binormal"
-)
-auc_precision
-```
-
-Plan `r auc_precision$target_state_cases_needed` cases and the same number
-of non-cases, each contributing a complete score and reference result.
-
-Illegal combinations error with the list of legal ones. The
-[English guide](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
-and [Chinese guide](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-zh.html)
-cover design choices, parameters, formulas, and worked clinical examples.
-The [regression tests](https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat)
-check sample sizes against published examples.
-
-## Legacy API (silently compatible)
-
-All 17 pre-3.0 keywords keep working with identical results:
-
-```{r legacy-api}
-sample_size_calculator("twoMeans", mean1 = 10, mean2 = 12, sd = 3)  # 37/group
-sample_size_calculator("survival", hr = 0.7)                        # 247 events
-```
-
-## Result object
-
-`calculate()` returns a `sample_size_result` S3 object. Printing the object
-(or calling `print()`) displays the design, sample size, and all four
-report components:
-
-| Report component | Console label | Result field |
-|---|---|---|
-| Plain-text formula | `Formula (plain text)` | `formula` |
-| LaTeX source | `Formula (LaTeX)` | `formula_latex` |
-| Calculation process | `Calculation process` | `calculation_steps` (also `calculation`) |
-| Literature sources | `Reference` | `reference` |
-
-The same reporting components are available through
-`sample_size_calculator()`. Assigning a result to a variable stores it;
-print that variable to display the report. `summary()` additionally shows
-all input parameters, classification axes, and recorded adjustments.
-`plot()` provides the supported visual diagnostics.
-
-```{r result-object}
-res <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
-summary(res)
-```
-
-You can also extract the report components for a protocol or manuscript:
-
-```{r report-fields, eval = FALSE}
-res$formula
-cat(res$formula_latex)
-cat(res$calculation_steps, sep = "\n")
-cat(res$reference)
-```
-
-The R console displays LaTeX as copyable source. In an R Markdown document,
-use `cat(res$formula_latex)` in a chunk with `results = "asis"` to typeset it.
-See the [reporting guide](https://rpackages.portos.wang/sample_size_calc/articles/result-reporting.html) for an executed
-example and instructions in English and Chinese.
-
-## Study designs (family overview)
+## Design coverage
 
 | Family | Designs |
 |---|---|
-| Trials | `rct` (test/NI/superiority/equivalence x mean/proportion/survival), `paired` (mean/proportion), `rctSingleArm`, `crossover`, `bioequivalence`, `singleArmPhaseII` (Simon optimal/minimax, A'Hern) |
+| Trials | `rct` (test/NI/superiority/equivalence × mean/proportion/survival), `paired` (mean/proportion), `rctSingleArm`, `crossover`, `bioequivalence`, `singleArmPhaseII` (Simon optimal/minimax, A'Hern) |
 | Observational | `cohort` (proportion/rate), `caseControl`, `caseControlMatched`, `crosstab` |
 | Diagnostic | `diagAccuracy` (estimate/test/dual-endpoint), `diagAccuracyCompare` (test/NI/equivalence), `diagAUC`, `diagAUCCompare` (test/NI/equivalence), `diagLR` |
 | Estimation | `singleProportion`, `singleMean`, `singleCorrelation` |
 | Complex | `clusterRCT`, `steppedWedge`, `kappa`, `twoOrdinal`, `predictiveModel`, `its` (experimental) |
+
+Illegal combinations stop with an informative error listing the legal
+alternatives, so typos never silently compute the wrong study.
+
+The [English guide](https://rpackages.portos.wang/sample_size_calc/articles/sampleSizeCalc-guide-en.html)
+and [Chinese guide](https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html)
+expand 52 scenarios into population, endpoint, parameter, design, and
+recruitment decisions, including the antihypertensive RCT and
+bioequivalence crossover protocols shown above, plus *H. pylori*
+eradication, diagnostic sensitivity, prevalence survey, and biomarker
+AUC protocols. The
+[regression tests](https://github.com/portos-wang/Sample_Size_Calc/tree/master/tests/testthat)
+check sample sizes against published worked examples.
+
+## Backwards compatibility
+
+All 17 pre-3.0 keywords of the legacy entry point keep working with
+identical results:
+
+```{r legacy-api, eval = FALSE}
+sample_size_calculator("twoMeans", mean1 = 10, mean2 = 12, sd = 3)
+sample_size_calculator("survival", hr = 0.7)
+```
 
 ## Literature
 
@@ -251,19 +146,21 @@ Methods are anchored to primary sources, with worked examples from the
 reference literature used as automated numeric test benchmarks:
 
 - Zhou, Obuchowski & McClish (2011). *Statistical Methods in Diagnostic
-  Medicine* (2nd ed.), Wiley - diagnostic module.
-- Machin, Campbell, Tan & Tan (2018). *Sample Sizes for Clinical, Laboratory
-  and Epidemiology Studies* (4th ed.), Wiley - trial/complex designs.
-- Hajian-Tilaki (2014). *J Biomed Informatics* 48:193-204 - diagnostic
+  Medicine* (2nd ed.), Wiley — diagnostic module.
+- Machin, Campbell, Tan & Tan (2018). *Sample Sizes for Clinical,
+  Laboratory and Epidemiology Studies* (4th ed.), Wiley — trial/complex
+  designs.
+- Hajian-Tilaki (2014). *J Biomed Informatics* 48:193–204 — diagnostic
   formulas.
-- Akoglu (2022). *Turkish J Emergency Medicine* 22(4):177-185 - diagnostic
-  comparisons and dual-endpoint strategy.
-- Bhardwaj et al. (2024). *J Family Med Prim Care* 13(7):2555-2561 -
+- Akoglu (2022). *Turkish J Emergency Medicine* 22(4):177–185 —
+  diagnostic comparisons and dual-endpoint strategy.
+- Bhardwaj et al. (2024). *J Family Med Prim Care* 13(7):2555–2561 —
   prevalence studies and dropout adjustment.
 - Plus the original methods: Schoenfeld (1983), Fleiss et al. (1980),
   Casagrande et al. (1978), Schlesselman (1982), Dupont (1988), Connor
   (1987), Hanley & McNeil (1982/1983), Buderer (1996), Simon (1989),
-  A'Hern (2001), Whitehead (1993), Peduzzi et al. (1996), Schuirmann (1987).
+  A'Hern (2001), Whitehead (1993), Peduzzi et al. (1996), Schuirmann
+  (1987).
 
 ## Citation
 
@@ -284,4 +181,14 @@ with the package:
 
 ## License
 
-MIT (see [LICENSE](https://github.com/portos-wang/Sample_Size_Calc/blob/master/LICENSE)).
+MIT (see
+[LICENSE](https://github.com/portos-wang/Sample_Size_Calc/blob/master/LICENSE)).
+
+---
+
+<div align="center">
+
+<sub><b>SampleSizeCalc</b> · Rigorous sample size planning for clinical research<br>
+📄 <a href="https://rpackages.portos.wang/sample_size_calc/">Documentation</a> · 🐛 <a href="https://github.com/portos-wang/Sample_Size_Calc/issues">Report an issue</a> · 📖 <a href="https://rpackages.portos.wang/sample_size_calc/articles/clinical-guide-zh.html">中文完全使用指南</a></sub>
+
+</div>
