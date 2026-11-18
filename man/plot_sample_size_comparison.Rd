@@ -18,7 +18,6 @@ Plot sample size comparison
 \examples{
 \donttest{
 res <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
-SampleSizeCalc:::plot_sample_size_comparison(res)
+SampleSizeCalc::plot_sample_size_comparison(res)
 }
 }
-\keyword{internal}

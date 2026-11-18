@@ -90,12 +90,12 @@ ssr_no_power_curve <- c("singleArmPhaseII", "predictiveModel", "its", "mrmcPower
 #'
 #' @param result A sample_size_result object
 #' @return Invisibly returns the result object
-#' @keywords internal
 #' @examples
 #' \donttest{
 #' res <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
-#' SampleSizeCalc:::plot_power_curve(res)
+#' SampleSizeCalc::plot_power_curve(res)
 #' }
+#' @export
 plot_power_curve <- function(result) {
   if (result$design %in% ssr_no_power_curve ||
     (!is.null(result$design_canonical) && result$design_canonical %in% ssr_no_power_curve)) {
@@ -178,12 +178,12 @@ plot_power_curve <- function(result) {
 #'
 #' @param result A sample_size_result object
 #' @return Invisibly returns the result object
-#' @keywords internal
 #' @examples
 #' \donttest{
 #' res <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
-#' SampleSizeCalc:::plot_sample_size_comparison(res)
+#' SampleSizeCalc::plot_sample_size_comparison(res)
 #' }
+#' @export
 plot_sample_size_comparison <- function(result) {
   params <- result$parameters
   alpha <- params$alpha

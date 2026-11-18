@@ -2,7 +2,7 @@
 % Please edit documentation in R/ssr-result.R
 \name{new_sample_size_result}
 \alias{new_sample_size_result}
-\title{Internal constructor for sample_size_result objects}
+\title{Constructor for sample_size_result objects}
 \usage{
 new_sample_size_result(
   design,
@@ -59,10 +59,10 @@ target_events_needed, target_state_cases_needed, cases_needed, ...)}
 A sample_size_result object
 }
 \description{
-Internal constructor for sample_size_result objects
+Constructor for sample_size_result objects
 }
 \examples{
-r <- SampleSizeCalc:::new_sample_size_result(
+r <- SampleSizeCalc::new_sample_size_result(
   design = "rct", task = "test", outcome = "mean",
   design_type = "Two independent samples, mean comparison",
   parameters = list(mean1 = 10, mean2 = 12, sd = 3, alpha = 0.05, power = 0.8),
@@ -72,4 +72,3 @@ r <- SampleSizeCalc:::new_sample_size_result(
 )
 stopifnot(inherits(r, "sample_size_result"))
 }
-\keyword{internal}

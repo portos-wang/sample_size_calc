@@ -75,7 +75,9 @@ as \code{d} cannot be swallowed by the \code{design} slot).
   the acceptance range (default 1.0); `margin_low`/`margin_high` default
   0.8/1.25 (80-125 rule).
 * *singleArmPhaseII*: `p0` unacceptable rate; `p1` > p0 target rate;
-  `optimizer` = "optimal" or "minimax".
+  `optimizer` = "optimal" or "minimax" (Simon two-stage, the default);
+  `method` = "ahern" selects the A'Hern (2001) exact single-stage
+  design instead.
 * *cohort, proportion*: `p0`, `p1` in (0, 1); `ratio` >= 1
   unexposed:exposed; optional `dropout` in &lbrack;0, 1) inflates by 1/(1-d).
 * *cohort, rate*: `rate0`, `rate1` > 0 events per person-time; `ratio`
@@ -184,4 +186,10 @@ calculate("diagAccuracy", "estimate", "proportion",
 # AUC precision for a biomarker validation cohort: AUC 0.80,
 # CI half-width 0.10, 1:1 case:control, binormal variance
 calculate("diagAUC", auc = 0.80, d = 0.05, var_method = "binormal")
+
+# Single-arm phase II, A'Hern exact single-stage design:
+# p0 = 10\%, p1 = 30\%, one-sided alpha = 0.05, power = 80\%
+calculate("singleArmPhaseII", method = "ahern",
+  p0 = 0.10, p1 = 0.30, alpha = 0.05, power = 0.8
+)
 }

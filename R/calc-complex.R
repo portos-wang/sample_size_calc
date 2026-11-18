@@ -24,10 +24,10 @@
 #' @param cv_m Optional coefficient of variation of cluster size (Eq 12.7);
 #'   non-negative. `NULL` (default) gives the constant-size Eq 12.5.
 #' @return The design effect (numeric scalar >= 1).
-#' @keywords internal
 #' @examples
-#' SampleSizeCalc:::cluster_size_inflation(20, 0.05) # 1.95 (Eq 12.5)
-#' SampleSizeCalc:::cluster_size_inflation(20, 0.05, cv_m = 0.35) # Eq 12.7
+#' SampleSizeCalc::cluster_size_inflation(20, 0.05) # 1.95 (Eq 12.5)
+#' SampleSizeCalc::cluster_size_inflation(20, 0.05, cv_m = 0.35) # Eq 12.7
+#' @export
 cluster_size_inflation <- function(cluster_size, icc, cv_m = NULL) {
   if (is.null(cv_m)) {
     # Eq 12.5: constant cluster size.

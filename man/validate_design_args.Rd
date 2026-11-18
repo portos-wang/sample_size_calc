@@ -20,10 +20,9 @@ Checks required, supported, and finite design-specific inputs before
 dispatch. Arguments not used by the selected calculation path abort.
 }
 \examples{
-SampleSizeCalc:::validate_design_args(
+SampleSizeCalc::validate_design_args(
   "twoMeans", list(mean1 = 10, mean2 = 12, sd = 3)
 )
 # Error: missing mean2 and sd
-try(SampleSizeCalc:::validate_design_args("twoMeans", list(mean1 = 10)))
+try(SampleSizeCalc::validate_design_args("twoMeans", list(mean1 = 10)))
 }
-\keyword{internal}

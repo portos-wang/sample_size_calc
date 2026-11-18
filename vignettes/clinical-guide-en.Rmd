@@ -351,7 +351,9 @@ print(res_2_6)
 - **Why this design**: A'Hern is a single-stage design. In this implementation, `r_total` is the boundary that must be exceeded, not the minimum number of successes itself.
 
 ```{r ahern-en}
-res_2_7 <- SampleSizeCalc:::calculate_ahern(p0 = 0.10, p1 = 0.30, alpha = 0.05, power = 0.8)
+res_2_7 <- calculate("singleArmPhaseII", method = "ahern",
+  p0 = 0.10, p1 = 0.30, alpha = 0.05, power = 0.8
+)
 print(res_2_7)
 ```
 

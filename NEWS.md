@@ -1,3 +1,16 @@
+# SampleSizeCalc 3.1.3
+
+- Resubmission: the package no longer uses `:::` (access to unexported
+  objects) in documentation. `validate_alpha()`, `validate_power()`,
+  `validate_design_args()`, `validate_sample_size_result()`,
+  `assert_sample_size_result()`, `new_sample_size_result()`,
+  `cluster_size_inflation()`, `plot_power_curve()`, and
+  `plot_sample_size_comparison()` are now exported and documented examples
+  use the `::` interface.
+- `calculate("singleArmPhaseII", method = "ahern", ...)` selects the
+  A'Hern (2001) exact single-stage design through the public API
+  (default remains the Simon two-stage design).
+
 # SampleSizeCalc 3.1.2
 
 - `calculate()` now enforces study design and parameter invariants:

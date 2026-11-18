@@ -9,14 +9,13 @@
 #'   "twoMeans", "cohortProportion", "simonTwoStage")
 #' @param args Named list of arguments to validate
 #' @return Validated arguments list (invisible)
-#' @keywords internal
 #' @examples
-#' SampleSizeCalc:::validate_design_args(
+#' SampleSizeCalc::validate_design_args(
 #'   "twoMeans", list(mean1 = 10, mean2 = 12, sd = 3)
 #' )
 #' # Error: missing mean2 and sd
-#' try(SampleSizeCalc:::validate_design_args("twoMeans", list(mean1 = 10)))
-#' @keywords internal
+#' try(SampleSizeCalc::validate_design_args("twoMeans", list(mean1 = 10)))
+#' @export
 validate_design_args <- function(design, args) {
   required_args <- list(
     # Drug trial designs
@@ -114,7 +113,7 @@ validate_design_args <- function(design, args) {
     diagAUCCompareNI = c("r", "var_method"),
     diagAUCCompareEquiv = c("r", "var_method"),
     bioequivalence = c("theta0", "margin_low", "margin_high"),
-    simonTwoStage = "optimizer",
+    simonTwoStage = c("optimizer", "method"),
     twoOrdinalWhitehead = "allocation",
     predictiveEPV = "epv",
     predictiveRileyBinary = c("shrinkage", "mape", "precision_delta"),
@@ -329,7 +328,11 @@ validate_design_args <- function(design, args) {
     ci_method = c("precision", "ci_width_power"),
     var_method = c("binormal", "exponential", "conservative"),
     precision_type = c("absolute", "relative"),
-    method = c("asymptotic", "exact"),
+    method = if (design == "simonTwoStage") {
+      c("simon", "ahern")
+    } else {
+      c("asymptotic", "exact")
+    },
     lr_type = c("positive", "negative"),
     optimizer = c("optimal", "minimax"),
     alternative = c("one.sided", "two.sided"),

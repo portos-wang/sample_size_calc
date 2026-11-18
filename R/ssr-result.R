@@ -30,7 +30,7 @@ ssr_canonical_map <- list(
   subjects_to_screen = "total_subjects_to_screen"
 )
 
-#' Internal constructor for sample_size_result objects
+#' Constructor for sample_size_result objects
 #'
 #' @param design Design keyword (e.g. "rct", "cohort", "diagAccuracy")
 #' @param task Statistical task: "estimate", "test", "noninferiority",
@@ -52,9 +52,8 @@ ssr_canonical_map <- list(
 #' @param hints Character vector of methodological warnings/tips
 #' @param calculation_steps Alias for `calculation`
 #' @return A sample_size_result object
-#' @keywords internal
 #' @examples
-#' r <- SampleSizeCalc:::new_sample_size_result(
+#' r <- SampleSizeCalc::new_sample_size_result(
 #'   design = "rct", task = "test", outcome = "mean",
 #'   design_type = "Two independent samples, mean comparison",
 #'   parameters = list(mean1 = 10, mean2 = 12, sd = 3, alpha = 0.05, power = 0.8),
@@ -63,6 +62,7 @@ ssr_canonical_map <- list(
 #'   reference = "Chow et al. (2017)"
 #' )
 #' stopifnot(inherits(r, "sample_size_result"))
+#' @export
 new_sample_size_result <- function(
   design,
   task,
@@ -177,10 +177,10 @@ new_sample_size_result <- function(
 #'   at least `design`, `design_type`, and `parameters` fields; `task` and
 #'   `outcome` (if present) must be character scalars.
 #' @return Invisible TRUE, or aborts with a structured error
-#' @keywords internal
 #' @examples
 #' r <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
-#' SampleSizeCalc:::validate_sample_size_result(r)  # invisible TRUE
+#' SampleSizeCalc::validate_sample_size_result(r)  # invisible TRUE
+#' @export
 validate_sample_size_result <- function(x) {
   if (!inherits(x, "sample_size_result")) {
     cli::cli_abort(c(
@@ -367,11 +367,10 @@ validate_sample_size_result <- function(x) {
 #' @param x Object to assert; see [validate_sample_size_result()] for the
 #'   required structure.
 #' @return Invisibly returns x
-#' @keywords internal
 #' @examples
 #' r <- calculate("rct", "test", "mean", mean1 = 10, mean2 = 12, sd = 3)
-#' SampleSizeCalc:::assert_sample_size_result(r)
-#' @keywords internal
+#' SampleSizeCalc::assert_sample_size_result(r)
+#' @export
 assert_sample_size_result <- function(x) {
   validate_sample_size_result(x)
   invisible(x)

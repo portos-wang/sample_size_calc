@@ -7,9 +7,9 @@
 #'   non-inferiority/superiority tests. Values outside (0, 1) abort.
 #' @return Validated alpha value (invisible numeric scalar)
 #' @examples
-#' SampleSizeCalc:::validate_alpha(0.05)   # OK
-#' try(SampleSizeCalc:::validate_alpha(1.5))  # structured error
-#' @keywords internal
+#' SampleSizeCalc::validate_alpha(0.05)   # OK
+#' try(SampleSizeCalc::validate_alpha(1.5))  # structured error
+#' @export
 validate_alpha <- function(alpha) {
   if (!is.numeric(alpha) || is.complex(alpha) || length(alpha) != 1) {
     cli::cli_abort(c(
@@ -49,9 +49,9 @@ validate_alternative <- function(alternative) {
 #'   (0, 1) abort.
 #' @return Validated power value (invisible numeric scalar)
 #' @examples
-#' SampleSizeCalc:::validate_power(0.8)     # OK
-#' try(SampleSizeCalc:::validate_power(0))   # structured error
-#' @keywords internal
+#' SampleSizeCalc::validate_power(0.8)     # OK
+#' try(SampleSizeCalc::validate_power(0))   # structured error
+#' @export
 validate_power <- function(power) {
   if (!is.numeric(power) || is.complex(power) || length(power) != 1) {
     cli::cli_abort(c(

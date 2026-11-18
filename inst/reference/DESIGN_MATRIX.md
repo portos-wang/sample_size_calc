@@ -49,7 +49,7 @@ across every method's full parameter range.
 | `bioequivalence` | `equivalence` | `mean` | participants |
 | `clusterRCT` | `test` | `mean` | participants in clusters |
 | `clusterRCT` | `test` | `proportion` | participants in clusters |
-| `singleArmPhaseII` | `test` | `proportion` | stage and maximum participants |
+| `singleArmPhaseII` | `test` | `proportion` | stage and maximum participants; `method = "ahern"` selects the exact single-stage design |
 | `rct` | `noninferiority` | `proportion` | participants |
 | `twoOrdinal` | `test` | `ordinal` | participants |
 | `predictiveModel` | `plan` | `events` | participants |
