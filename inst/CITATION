@@ -17,6 +17,8 @@ bibentry(
     )
   ),
   year = "2026",
+  organization = "Gansu Provincial Maternity and Child-care Hospital (Gansu Provincial Central Hospital)",
   note = paste("R package version", meta$Version),
-  url = "https://github.com/portos-wang/Sample_Size_Calc"
+  url = "https://CRAN.R-project.org/package=SampleSizeCalc",
+  doi = "10.32614/CRAN.package.SampleSizeCalc"
 )

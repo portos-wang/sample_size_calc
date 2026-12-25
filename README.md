@@ -10,6 +10,12 @@
 
 <div data-align="center">
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/SampleSizeCalc)](https://CRAN.R-project.org/package=SampleSizeCalc)
+[![CRAN
+checks](https://badges.cranchecks.info/worst/SampleSizeCalc.svg)](https://cran.r-project.org/web/checks/check_results_SampleSizeCalc.html)
+[![CRAN
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/SampleSizeCalc)](https://CRAN.R-project.org/package=SampleSizeCalc)
 [![R-CMD-check](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/R-CMD-check.yml)
 [![pkgdown](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/portos-wang/Sample_Size_Calc/actions/workflows/pkgdown.yaml)
 [![License:
@@ -148,12 +154,8 @@ for worked examples.
 
 ## Installation
 
-> **Note:** the package is currently **in the CRAN submission queue**
-> (first submission, under editor review). The `install.packages()`
-> command below will work as soon as it is released; until then use the
-> GitHub installation.
-
-Install the released version from CRAN:
+Install the released version from
+[CRAN](https://CRAN.R-project.org/package=SampleSizeCalc):
 
 ``` r
 install.packages("SampleSizeCalc")
@@ -230,13 +232,14 @@ papers for each design (listed in every result’s `reference` field)
 along with the package:
 
 ``` bibtex
-@software{SampleSizeCalc,
+@Manual{SampleSizeCalc,
   title = {SampleSizeCalc: Sample Size Calculator for Clinical Research},
   author = {Portos (Yishan) Wang and Bingxin Cai},
   organization = {Gansu Provincial Maternity and Child-care Hospital (Gansu Provincial Central Hospital)},
   year = {2026},
-  version = {3.1.1},
-  url = {https://github.com/portos-wang/Sample_Size_Calc}
+  note = {R package version 3.1.3},
+  url = {https://CRAN.R-project.org/package=SampleSizeCalc},
+  doi = {10.32614/CRAN.package.SampleSizeCalc}
 }
 ```
 
