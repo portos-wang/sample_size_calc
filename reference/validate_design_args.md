@@ -27,7 +27,7 @@ Validated arguments list (invisible)
 ## Examples
 
 ``` r
-SampleSizeCalc:::validate_design_args(
+SampleSizeCalc::validate_design_args(
   "twoMeans", list(mean1 = 10, mean2 = 12, sd = 3)
 )
 #> $mean1
@@ -40,8 +40,8 @@ SampleSizeCalc:::validate_design_args(
 #> [1] 3
 #> 
 # Error: missing mean2 and sd
-try(SampleSizeCalc:::validate_design_args("twoMeans", list(mean1 = 10)))
-#> Error in SampleSizeCalc:::validate_design_args("twoMeans", list(mean1 = 10)) : 
+try(SampleSizeCalc::validate_design_args("twoMeans", list(mean1 = 10)))
+#> Error in SampleSizeCalc::validate_design_args("twoMeans", list(mean1 = 10)) : 
 #>   `sample_size_calculator()` with design "twoMeans" requires missing
 #> arguments:
 #> ✖ `mean2, sd`

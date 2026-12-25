@@ -1,5 +1,26 @@
 # Changelog
 
+## SampleSizeCalc 3.1.3
+
+CRAN release: 2026-12-12
+
+- Resubmission: the package no longer uses `:::` (access to unexported
+  objects) in documentation.
+  [`validate_alpha()`](https://softs.portos.wang/sample_size_calc/reference/validate_alpha.md),
+  [`validate_power()`](https://softs.portos.wang/sample_size_calc/reference/validate_power.md),
+  [`validate_design_args()`](https://softs.portos.wang/sample_size_calc/reference/validate_design_args.md),
+  [`validate_sample_size_result()`](https://softs.portos.wang/sample_size_calc/reference/validate_sample_size_result.md),
+  [`assert_sample_size_result()`](https://softs.portos.wang/sample_size_calc/reference/assert_sample_size_result.md),
+  [`new_sample_size_result()`](https://softs.portos.wang/sample_size_calc/reference/new_sample_size_result.md),
+  [`cluster_size_inflation()`](https://softs.portos.wang/sample_size_calc/reference/cluster_size_inflation.md),
+  [`plot_power_curve()`](https://softs.portos.wang/sample_size_calc/reference/plot_power_curve.md),
+  and
+  [`plot_sample_size_comparison()`](https://softs.portos.wang/sample_size_calc/reference/plot_sample_size_comparison.md)
+  are now exported and documented examples use the `::` interface.
+- `calculate("singleArmPhaseII", method = "ahern", ...)` selects the
+  A’Hern (2001) exact single-stage design through the public API
+  (default remains the Simon two-stage design).
+
 ## SampleSizeCalc 3.1.2
 
 - [`calculate()`](https://softs.portos.wang/sample_size_calc/reference/calculate.md)

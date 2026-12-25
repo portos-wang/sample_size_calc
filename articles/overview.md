@@ -1176,13 +1176,14 @@ correction).
 If you use this package in your research, please cite:
 
 ``` bibtex
-@software{SampleSizeCalc,
+@Manual{SampleSizeCalc,
   title = {SampleSizeCalc: Sample Size Calculator for Clinical Research},
   author = {Portos (Yishan) Wang and Bingxin Cai},
   organization = {Gansu Provincial Maternity and Child-care Hospital (Gansu Provincial Central Hospital)},
   year = {2026},
-  version = {3.1.2},
-  url = {https://github.com/portos-wang/Sample_Size_Calc}
+  note = {R package version 3.1.3},
+  url = {https://CRAN.R-project.org/package=SampleSizeCalc},
+  doi = {10.32614/CRAN.package.SampleSizeCalc}
 }
 ```
 
@@ -1192,5 +1193,5 @@ for complete citations).
 
 ------------------------------------------------------------------------
 
-**Last Updated**: 2026-11-16  
-**Version**: 3.1.2
+**Last Updated**: 2026-12-25  
+**Version**: 3.1.3

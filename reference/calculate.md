@@ -83,7 +83,9 @@ calculate(...)
         the acceptance range (default 1.0); `margin_low`/`margin_high` default
         0.8/1.25 (80-125 rule).
       * *singleArmPhaseII*: `p0` unacceptable rate; `p1` > p0 target rate;
-        `optimizer` = "optimal" or "minimax".
+        `optimizer` = "optimal" or "minimax" (Simon two-stage, the default);
+        `method` = "ahern" selects the A'Hern (2001) exact single-stage
+        design instead.
       * *cohort, proportion*: `p0`, `p1` in (0, 1); `ratio` >= 1
         unexposed:exposed; optional `dropout` in &lbrack;0, 1) inflates by 1/(1-d).
       * *cohort, rate*: `rate0`, `rate1` > 0 events per person-time; `ratio`
@@ -345,6 +347,39 @@ calculate("diagAUC", auc = 0.80, d = 0.05, var_method = "binormal")
 #> 
 #>  Original variance: Hanley, J. A., & McNeil, B. J. (1982). Radiology, 143(1), 29-36.
 #>  Binormal variance: Obuchowski, N. A. (1994). Computing sample size for receiver operating characteristic studies. Investigative Radiology, 29(2), 238-243. 
+#> ────────────────────────────────────────────────────────────────────────────────
+#> 
+
+# Single-arm phase II, A'Hern exact single-stage design:
+# p0 = 10%, p1 = 30%, one-sided alpha = 0.05, power = 80%
+calculate("singleArmPhaseII", method = "ahern",
+  p0 = 0.10, p1 = 0.30, alpha = 0.05, power = 0.8
+)
+#> ────────────────────────────────────────────────────────────────────────────────
+#> ✔ Sample Size Calculation Results
+#> • Design type: "Single-arm phase II (A'Hern single-stage)"
+#> • Required sample size: 25
+#> • Overall boundary (declare effective if responses > r): 5
+#> Parameter roles
+#> 
+#> • p0 = unacceptable response rate
+#> • p1 = desirable response rate
+#> • declare effective if responses > r_total of n_required
+#> Formula (plain text):
+#> `P(X > r | p0) <= alpha and P(X > r | p1) >= power`
+#> Formula (LaTeX):
+#> $$P(X > r \mid p_0) \le \alpha \quad \text{and} \quad P(X > r \mid p_1) \ge 1-\beta$$ 
+#> Calculation process:
+#> 
+#> • Step 1: State phase II hypotheses: H0: p <= 0.10 vs H1: p >= 0.30 (alpha =
+#> 0.05, power = 0.80).
+#> • Step 2: Exact binomial search for smallest n and cutoff r such that P(X >= r
+#> | p0) <= alpha and P(X >= r | p1) >= power.
+#> • Step 3: Minimum sample size: n = 25 patients.
+#> • Step 4: Decision rule: Declare treatment promising if >= 5 responses observed
+#> (actual alpha = , power = ).
+#> Reference:
+#> Primary: A'Hern, R. P. (2001). Sample size tables for exact single-stage phase II designs. Statistics in Medicine, 20(6), 859-866. https://doi.org/10.1002/sim.721 
 #> ────────────────────────────────────────────────────────────────────────────────
 #> 
 ```

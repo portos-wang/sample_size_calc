@@ -209,4 +209,4 @@ assertion utilities.
   Validate the `alternative` argument
 
 - [`new_sample_size_result()`](https://softs.portos.wang/sample_size_calc/reference/new_sample_size_result.md)
-  : Internal constructor for sample_size_result objects
+  : Constructor for sample_size_result objects

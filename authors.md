@@ -16,13 +16,18 @@ Source:
 [`inst/CITATION`](https://github.com/portos-wang/Sample_Size_Calc/blob/master/inst/CITATION)
 
 Wang P, Cai B (2026). *SampleSizeCalc: Sample Size Calculator for
-Clinical Research*. R package version 3.1.2,
-<https://github.com/portos-wang/Sample_Size_Calc>.
+Clinical Research*. Gansu Provincial Maternity and Child-care Hospital
+(Gansu Provincial Central Hospital).
+[doi:10.32614/CRAN.package.SampleSizeCalc](https://doi.org/10.32614/CRAN.package.SampleSizeCalc).
+R package version 3.1.3,
+<https://CRAN.R-project.org/package=SampleSizeCalc>.
 
     @Manual{,
       title = {SampleSizeCalc: Sample Size Calculator for Clinical Research},
       author = {Portos (Yishan) Wang and Bingxin Cai},
       year = {2026},
-      note = {R package version 3.1.2},
-      url = {https://github.com/portos-wang/Sample_Size_Calc},
+      organization = {Gansu Provincial Maternity and Child-care Hospital (Gansu Provincial Central Hospital)},
+      note = {R package version 3.1.3},
+      url = {https://CRAN.R-project.org/package=SampleSizeCalc},
+      doi = {10.32614/CRAN.package.SampleSizeCalc},
     }

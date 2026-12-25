@@ -913,44 +913,37 @@ print(res_2_6)
 
 ``` r
 
-res_2_7 <- SampleSizeCalc:::calculate_ahern(p0 = 0.10, p1 = 0.30, alpha = 0.05, power = 0.8)
+res_2_7 <- calculate("singleArmPhaseII", method = "ahern",
+  p0 = 0.10, p1 = 0.30, alpha = 0.05, power = 0.8
+)
 print(res_2_7)
-#> $design_type
-#> [1] "Single-arm phase II (A'Hern single-stage)"
+#> ────────────────────────────────────────────────────────────────────────────────
+#> ✔ Sample Size Calculation Results
+#> • Design type: "Single-arm phase II (A'Hern single-stage)"
+#> • Required sample size: 25
+#> • Overall boundary (declare effective if responses > r): 5
+#> Parameter roles
 #> 
-#> $n_required
-#> [1] 25
+#> • p0 = unacceptable response rate
+#> • p1 = desirable response rate
+#> • declare effective if responses > r_total of n_required
+#> Formula (plain text):
+#> `P(X > r | p0) <= alpha and P(X > r | p1) >= power`
+#> Formula (LaTeX):
+#> $$P(X > r \mid p_0) \le \alpha \quad \text{and} \quad P(X > r \mid p_1) \ge 1-\beta$$
+#> Calculation process:
 #> 
-#> $r_total
-#> [1] 5
+#> • Step 1: State phase II hypotheses: H0: p <= 0.10 vs H1: p >= 0.30 (alpha =
+#> 0.05, power = 0.80).
+#> • Step 2: Exact binomial search for smallest n and cutoff r such that P(X >= r
+#> | p0) <= alpha and P(X >= r | p1) >= power.
+#> • Step 3: Minimum sample size: n = 25 patients.
+#> • Step 4: Decision rule: Declare treatment promising if >= 5 responses observed
+#> (actual alpha = , power = ).
+#> Reference:
+#> Primary: A'Hern, R. P. (2001). Sample size tables for exact single-stage phase II designs. Statistics in Medicine, 20(6), 859-866. https://doi.org/10.1002/sim.721
+#> ────────────────────────────────────────────────────────────────────────────────
 #> 
-#> $parameters
-#> $parameters$p0
-#> [1] 0.1
-#> 
-#> $parameters$p1
-#> [1] 0.3
-#> 
-#> $parameters$alpha
-#> [1] 0.05
-#> 
-#> $parameters$power
-#> [1] 0.8
-#> 
-#> 
-#> $formula
-#> [1] "P(X > r | p0) <= alpha and P(X > r | p1) >= power"
-#> 
-#> $formula_latex
-#> [1] "$$P(X > r \\mid p_0) \\le \\alpha \\quad \\text{and} \\quad P(X > r \\mid p_1) \\ge 1-\\beta$$"
-#> 
-#> $reference
-#> [1] "Primary: A'Hern, R. P. (2001). Sample size tables for exact single-stage phase II designs. Statistics in Medicine, 20(6), 859-866. https://doi.org/10.1002/sim.721"
-#> 
-#> $roles
-#> [1] "p0 = unacceptable response rate"                       
-#> [2] "p1 = desirable response rate"                          
-#> [3] "declare effective if responses > r_total of n_required"
 ```
 
 - **输出解读与执行规则**：需 25 人，至少出现 6
