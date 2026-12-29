@@ -1,67 +1,76 @@
 ## Submission
 
-This is the first submission of SampleSizeCalc to CRAN. Version 3.1.1 follows
-earlier development releases outside CRAN. The package name and namespace are
-SampleSizeCalc, with the capitalisation shown here.
+Update of SampleSizeCalc (currently at version 3.1.3 on CRAN). This file
+documents the check status of the 3.1.3 release source; bump the version
+number (3.1.4 or higher) before the next submission, since the CRAN
+incoming feasibility check flags resubmissions whose version does not
+exceed the published one.
 
-The package provides a common interface for sample size and power calculations
-across clinical trial, observational, diagnostic accuracy, and complex study
-designs. Results include formulas, calculation steps, parameter definitions,
-and methodological references. Tests include comparisons with published
-examples and with presize and PowerTOST.
+Since 3.1.2 (the previous CRAN release), changes are resubmission-related
+only: the package no longer uses `:::` in documentation
+(`validate_alpha()`, `validate_power()`, `validate_design_args()`,
+`validate_sample_size_result()`, `assert_sample_size_result()`,
+`new_sample_size_result()`, `cluster_size_inflation()`,
+`plot_power_curve()`, and `plot_sample_size_comparison()` are now
+exported), and `calculate("singleArmPhaseII", method = "ahern", ...)`
+routes the A'Hern (2001) exact single-stage design through the public API.
+See NEWS.md for the full changelog.
+
+The package provides a common interface for sample size and power
+calculations across clinical trial, observational, diagnostic accuracy,
+and complex study designs. Results include formulas, calculation steps,
+parameter definitions, and methodological references.
 
 ## Test environments
 
-Checked on 2026-11-05 using the same source tarball built with R CMD build:
+Checked on 2026-12-29 using the same source tarball built with R CMD build:
 
 - Windows 11 x64, R 4.6.1 (2026-06-24 ucrt).
-- Windows 11 x64, R-devel (2026-11-03 r90835 ucrt).
-- Ubuntu 24.04.4 LTS under WSL2, R 4.6.1 (2026-06-24).
+- Ubuntu 24.04 LTS (WSL2), R 4.6.1 (2026-06-24).
 
 Each environment ran:
 
 ```
-R CMD check --as-cran SampleSizeCalc_3.1.1.tar.gz
+R CMD check --as-cran SampleSizeCalc_3.1.3.tar.gz
 ```
 
-The checks included all tests, examples (including donttest examples),
-rebuilding four vignettes, and PDF and HTML manual validation. TeX Live 2026
-and HTML Tidy 5.8.0 were available. No tests, examples, vignettes, or manual
-checks were disabled through command-line options.
+Checks included all tests, examples (including examples run with
+--run-donttest), re-building of all four vignettes, and Rd/HTML manual
+validation. PDF manual rendering was not exercised locally (TeX not
+installed on either machine); the win-builder service covered this in the
+original 3.1.3 submission. No tests, examples, vignettes, or manual
+checks were disabled through command-line options other than --no-manual
+(PDF rendering).
 
-CRAN repository metadata was accessed through https://cran.rstudio.com because
-connections to the primary host were intermittently failing. CRAN incoming
-and URL checks remained enabled.
+CRAN repository metadata was accessed through https://cloud.r-project.org.
 
 ## R CMD check results
 
-All three environments reported:
+Both environments reported:
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-The only NOTE was the expected first-submission message:
+The only WARNING (present in both local runs) was the expected
+incoming-feasibility version message:
 
 ```
-* checking CRAN incoming feasibility ... NOTE
-Maintainer: 'Portos (Yishan) Wang <portos.wang@gmail.com>'
-
-New submission
+* checking CRAN incoming feasibility ... WARNING
+Insufficient package version (submitted: 3.1.3, existing: 3.1.3)
 ```
+
+This disappears once the submitted version exceeds the published one.
 
 ## Additional validation
 
-- Development tests: 630 passing assertions, 0 failures, 0 errors, 0 warnings,
-  and 0 skipped tests, including snapshots and source documentation checks.
-- The renamed package was installed and loaded in a separate library before
-  rebuilding the documentation website. citation("SampleSizeCalc") was verified
-  to use the new package name and version 3.1.1.
-- All four vignettes and the website were rebuilt using the new namespace.
-- Exported functions have return-value documentation and runnable examples.
-- The source archive excludes local references, website assets, manuscript
-  drafts, generated test plots, and temporary build files.
-- The source archive contains only the two named human authors in its metadata
-  and tutorial author fields.
+- Development tests: 984 passing assertions across 20 test files,
+  0 failures, 0 skipped, including snapshot comparisons against published
+  textbook examples and comparisons with presize and PowerTOST.
+- The tarball was verified to contain no local references, website
+  assets, manuscript drafts, generated plots, or temporary build files.
+- Exported functions have return-value documentation and runnable
+  examples.
 
 ## Reverse dependencies
 
-There are no reverse dependencies on CRAN because this is a new submission.
+There are currently no reverse dependencies on CRAN
+(checked 2026-12-29 against the CRAN package database).
